@@ -41,6 +41,9 @@ Do not require optional facts or invent them to complete the form. If supplied a
 
 ## Local relevance and links
 
+- Verified public neighbourhood or street name, if supplied (omit house number):
+- Reader question and supporting service phrases:
+- Opening and section prose word count (minimum 2,200 before publication):
 - Primary job-specific keyword/topic:
 - Search intent: see relevant local work / understand a comparable result / evaluate a contractor / other:
 - Job detail distinguishing this story from existing projects:

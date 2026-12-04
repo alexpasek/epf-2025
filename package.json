@@ -5,7 +5,8 @@
     "scripts": {
         "dev": "next dev",
         "build": "next build",
-        "prebuild": "npm run images:build && npm run images:check",
+        "projects:check": "node scripts/check-projects.cjs",
+        "prebuild": "npm run projects:check && npm run images:build && npm run images:check",
         "images:build": "node scripts/build-responsive-images.cjs",
         "images:check": "node scripts/check-responsive-images.cjs",
         "start": "next start",

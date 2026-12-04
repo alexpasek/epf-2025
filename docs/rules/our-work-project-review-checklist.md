@@ -25,7 +25,8 @@ Apply alongside [project rules](our-work-project-rules.md) and the [project brie
 - [ ] No filler, city lists, keyword ribbons, invented landmarks or unsupported ratings/credentials are added for SEO.
 - [ ] Photos/captions help explain the work; CTA asks for useful details about a similar project.
 - [ ] There is enough substance for a standalone case study; otherwise retain a verified gallery item or draft.
-- [ ] Optional FAQ contains useful visible questions only; no blog word-count or generated-image requirement has been imposed on the case study.
+- [ ] The project-specific check reports at least 2,200 words in the opening and section paragraphs. Each section earns its place through job evidence or useful homeowner decisions.
+- [ ] Primary service and confirmed city answer a local homeowner question. Any named street or neighbourhood is verified and approved for publication. Optional FAQs contribute distinct answers.
 
 ## Discovery and internal links
 

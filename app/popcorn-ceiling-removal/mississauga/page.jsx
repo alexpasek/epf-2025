@@ -1,4 +1,5 @@
 
+import ProjectCard from "@/components/ProjectCard";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import Link from "next/link";
 import QuoteForm from "@/components/QuoteForm";
@@ -625,6 +626,7 @@ export default function Page() {
 
         {/* GALLERY + APPROACH */}
         <section id="gallery" className="container-x px-4">
+          <ProjectCard id="mississauga-stairwell-ceiling" />
           <div className="grid gap-8 lg:grid-cols-[3fr_2fr]">
             <div className="rounded-3xl border bg-white p-6 shadow-lg ring-1 ring-black/5">
               <div className="flex items-center justify-between">

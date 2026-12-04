@@ -4,9 +4,9 @@
 
 Create useful, factual records of completed EPF Pro Services work. Help a homeowner see the original condition, understand the actual scope and assess a relevant local result. Local search relevance must come from the documented job, its photographs and useful connections to service pages.
 
-Apply these rules to project posts, case studies, project photographs, Our Work listings and project cards embedded elsewhere. Use the accompanying project brief before writing and the review checklist before finishing. These are repository instructions for agents and editors, not automated validation already implemented in the application.
+Apply these rules to project posts, case studies, project photographs, Our Work listings and project cards embedded elsewhere. Use the accompanying project brief before writing and the review checklist before finishing. Apply the publishing skill in skills/epf-our-work/SKILL.md from intake through live verification.
 
-Project case studies are distinct from educational blogs. Do not require 2,200 words, generate job photographs, force FAQs or copy the full blog field-guide layout. Write enough to explain the documented job without generic padding. If the material cannot support a useful standalone case study, keep it as a verified gallery item or draft until more detail is available.
+Project case studies are distinct from educational blogs. Require at least 2,200 words of original opening and section prose for every new or rewritten project. Run `npm run projects:check -- <slug>` before publication. Build the account from job evidence and useful planning decisions specific to this kind of work. Use genuine photographs and the project layout. FAQs are optional. If the material cannot support a useful standalone case study, keep it as a verified gallery item or draft until more detail is available.
 
 ## Establish the evidence before drafting
 
@@ -57,6 +57,7 @@ Use readable sections, a mobile-friendly facts panel and photo groups. A table o
 
 ### Required local connections
 
+- Include an owner-confirmed and publishable street name or neighbourhood if available. City alone is sufficient. Choose natural service terms and a homeowner question tied to the work.
 - Use the confirmed city naturally in the title/H1, opening summary, facts panel and metadata. Repetition in every heading or caption is unnecessary.
 - Make the primary service explicit and connect it to the work shown. Target a job-specific question or example rather than reproducing a general service landing page.
 - Link to the existing canonical city/service page and main service page. Verify current routes and redirects; do not default to `/locations/` advertising pages or noindex destinations.
