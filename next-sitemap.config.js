@@ -126,7 +126,7 @@ module.exports = {
             .filter(project => project.status === "published" && project.publicationDate &&
                 project.images.some(image => image.featured && image.src && image.width && image.height))
             .map(project => ({
-                loc: `/our-work/${project.slug}/`,
+                loc: `/our-work/${project.slug}`,
                 changefreq: "monthly",
                 priority: 0.7,
                 lastmod: project.publicationDate,

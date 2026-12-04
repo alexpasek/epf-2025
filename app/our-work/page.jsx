@@ -1,3 +1,4 @@
+import { publicProjects } from "@/lib/projects";
 import ProjectCard from "@/components/ProjectCard";
 import Link from "next/link";
 import PopcornMap from "@/components/PopcornMap";
@@ -161,7 +162,7 @@ export default function Page() {
       <h1 className="text-3xl font-bold text-center mb-4">
         Our Work — Ceiling and Interior Projects
       </h1>
-<ProjectCard />
+      {publicProjects.map(project => <ProjectCard key={project.id} id={project.id} />)}
       <h2 className="mt-10 text-2xl font-semibold">GTA Service Coverage</h2>
 <p className="my-4">For local ceiling planning, explore <a className="font-semibold underline underline-offset-4" href="/popcorn-ceiling-removal/oakville/">popcorn ceiling removal in Oakville</a>.</p>
       <p className="text-center text-gray-600 mb-8">

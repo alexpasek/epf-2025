@@ -1,5 +1,119 @@
 [
   {
+    "id": "burlington-room-and-hallway",
+    "slug": "popcorn-ceiling-removal-burlington-room-and-hallway",
+    "status": "published",
+    "title": "Popcorn Ceiling Removal in a Burlington Room and Hallway",
+    "description": "EPF Pro Services removed popcorn ceilings in a Burlington room and hallway, then skim coated, primed and painted them. See five photos from the removal stage.",
+    "city": "Burlington",
+    "region": "Ontario",
+    "service": "Popcorn ceiling removal",
+    "workCompleted": "Popcorn ceiling removal and skim coating",
+    "summary": "In this Burlington home, the popcorn texture ran from a room with a large window into the hallway. We removed the stipple, skim coated the ceiling, then primed and painted it. Our five job photos show the original texture and the work around the window and doorways during removal.",
+    "cardSummary": "Daylight from a large window picked out every ridge in this Burlington ceiling. See the texture we removed before skim coating, priming and painting the room and hallway.",
+    "images": [
+      {
+        "src": "/projects/burlington-room-and-hallway/burlington-texture-removal-above-masked-window.webp",
+        "alt": "Partly stripped ceiling above a plastic-covered window with the curtains tied back",
+        "caption": "During removal in Burlington. The edge of the remaining popcorn texture is visible above the window.",
+        "width": 960,
+        "height": 1280,
+        "group": 1,
+        "featured": true
+      },
+      {
+        "src": "/projects/burlington-room-and-hallway/burlington-original-hallway-popcorn-texture.webp",
+        "alt": "Continuous white stipple across the hallway ceiling and around a light opening",
+        "caption": "Before removal. Light across the doorway picks out the raised stipple all the way to the wall.",
+        "width": 960,
+        "height": 1280,
+        "group": 0
+      },
+      {
+        "src": "/projects/burlington-room-and-hallway/burlington-remaining-stipple-close-up.webp",
+        "alt": "Small islands of white stipple beside tan areas exposed during ceiling removal",
+        "caption": "Up close, small ridges of texture remain along the edge of a stripped section.",
+        "width": 960,
+        "height": 1280,
+        "group": 1
+      },
+      {
+        "src": "/projects/burlington-room-and-hallway/burlington-room-ceiling-in-window-light.webp",
+        "alt": "Light from the right crossing a partly stripped ceiling above green walls",
+        "caption": "Looking across the room during removal, light catches shallow ridges that are harder to see from directly below.",
+        "width": 1200,
+        "height": 1600,
+        "group": 2
+      },
+      {
+        "src": "/projects/burlington-room-and-hallway/burlington-hallway-ceiling-during-removal.webp",
+        "alt": "Hallway ceiling with patches visible above a door frame and taped plastic along the wall",
+        "caption": "The hallway during the work, looking past the door frame toward the protected opening.",
+        "width": 1200,
+        "height": 1600,
+        "group": 2
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The ceiling above the hallway door",
+        "paragraphs": [
+          "From the doorway, the original popcorn texture looked fairly even. Look toward the brighter side of the hall and you can see how much shadow each raised spot cast. The texture extended to the wall edges and around the ceiling openings. A close-up shows the grain, while the view down the hall shows how far it ran."
+        ]
+      },
+      {
+        "heading": "Working along the window wall",
+        "paragraphs": [
+          "We tied the curtains back and covered the window with plastic while we worked overhead. In the wide photo, one section of ceiling still has its white stipple, while the area directly over the window has been stripped back. The close-up shows the transition between the two surfaces.",
+          "That edge matters when planning the finish. Even after the bulk of the popcorn comes off, a thin ridge can still cast a line across the ceiling. It is easier to see the height difference from the side, especially near a window."
+        ]
+      },
+      {
+        "heading": "What the room light reveals",
+        "paragraphs": [
+          "In the wider view, daylight travels across the ceiling from the right. It picks out small variations across the open room. The narrower hallway gives a different view of the same job. Above the door frame, the ceiling edge and the openings are easier to see than they are from the window."
+        ]
+      },
+      {
+        "heading": "From the stripped ceiling to the painted finish",
+        "paragraphs": [
+          "Once the popcorn was off, we skim coated the ceiling to even out the transitions visible in the removal photos. We then primed the skimmed surface and painted the room and hallway ceilings. If you want the same finish at home, ask for removal, skim coating, primer and ceiling paint together so you know exactly where the work will end."
+        ],
+        "linkParagraph": [
+          "If your rooms have a similar ceiling, see our ",
+          {
+            "label": "popcorn ceiling removal in Burlington",
+            "href": "/popcorn-ceiling-removal/burlington/"
+          },
+          " page for local estimates and our ",
+          {
+            "label": "texture removal and smooth ceiling finishing",
+            "href": "/services/popcorn-ceiling-removal/"
+          },
+          " page for the finishing options."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "href": "/popcorn-ceiling-removal/burlington/",
+        "label": "Burlington popcorn ceiling removal and estimates"
+      },
+      {
+        "href": "/services/popcorn-ceiling-removal/",
+        "label": "Popcorn texture removal and smooth ceiling finishes"
+      },
+      {
+        "href": "/our-work/heavy-texture-ceiling-removal-dundas/",
+        "label": "See a finished heavy-texture ceiling project in Dundas"
+      }
+    ],
+    "quoteHeading": "Planning to remove popcorn ceilings in your Burlington home?",
+    "quoteText": "Send us a wide photo from the doorway, a close-up of the texture and your city. Tell us which rooms connect and whether you want us to take the ceiling through to the final coat of paint. We’ll use those details to discuss what your quote should cover.",
+    "publicationDate": "2026-12-03",
+    "result": "Smooth, primed and painted ceiling"
+  },
+  {
     "id": "dundas-heavy-texture-ceiling",
     "slug": "heavy-texture-ceiling-removal-dundas",
     "status": "published",
@@ -131,6 +245,19 @@
         "paragraphs": [
           "The original ceiling had a pronounced repeating floral and swirl pattern. Close-up photographs show the height of the texture and the shadows between its ridges. Wider views show that pattern across the room, alongside crown moulding, recessed-light openings and a large window with shutters.",
           "The work in this Dundas home was to remove the heavy texture, replaster the ceiling and finish it smooth. This is a useful example for homeowners comparing a similar ceiling with ordinary popcorn texture: the starting surface matters when discussing the scope of a ceiling renovation. A photograph of the whole room and a close-up of the pattern help us understand what needs to be assessed."
+        ],
+        "linkParagraph": [
+          "Explore our ",
+          {
+            "label": "texture removal and smooth ceiling services",
+            "href": "/services/popcorn-ceiling-removal/"
+          },
+          " or see ",
+          {
+            "label": "ceiling removal in Dundas",
+            "href": "/popcorn-ceiling-removal/hamilton/dundas/"
+          },
+          " for local planning."
         ]
       },
       {
@@ -146,6 +273,14 @@
           "The preparation photos show a rectangular patch area, exposed joints and visible fasteners with washers. They document the condition during the work, rather than a finished ceiling. The photographs do not establish the cause of those earlier surface conditions, so we do not attribute them to a leak or a structural problem.",
           "Following heavy texture removal, we replastered and finished the ceiling. The final views show a continuous smooth surface around the recessed lights and along the crown moulding. Keeping the before, preparation and finished photographs together makes the extent of the transformation easier to understand than an isolated after image.",
           "The window, shutters, glazed doors and crown moulding provide consistent reference points across the wider photographs. Lighting and camera angles differ between stages, so the images are presented as a documented sequence rather than an exact matched-angle comparison."
+        ],
+        "linkParagraph": [
+          "Our guide to ",
+          {
+            "label": "skim coating after ceiling removal",
+            "href": "/blog/why-popcorn-ceiling-removal-needs-skim-coating-hamilton/"
+          },
+          " explains why the finishing stage matters."
         ]
       },
       {
@@ -184,6 +319,11 @@
         "href": "/blog/why-popcorn-ceiling-removal-needs-skim-coating-hamilton/",
         "label": "Why ceiling removal often needs skim coating"
       }
-    ]
+    ],
+    "workCompleted": "Heavy texture removal and replastering",
+    "result": "Smooth finished ceiling",
+    "cardSummary": "Heavy patterned texture removed, ceiling replastered and finished smooth. See the actual preparation and result.",
+    "quoteHeading": "Have a heavily textured ceiling?",
+    "quoteText": "Send a wide room photo, a texture close-up, your city and the finish you want. For Dundas, Hamilton or Burlington, we can discuss the removal, repair and finishing scope for your home."
   }
 ]

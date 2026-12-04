@@ -413,6 +413,7 @@ export default function Page() {
             Smooth Level 5 ceilings that photograph beautifully.
           </p>
 
+          <ProjectCard id="burlington-room-and-hallway" />
           <ProjectCard nearby />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
