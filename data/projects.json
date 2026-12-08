@@ -517,5 +517,132 @@
     "cardSummary": "Heavy patterned texture removed, ceiling replastered and finished smooth. See the actual preparation and result.",
     "quoteHeading": "Have a heavily textured ceiling?",
     "quoteText": "Send a wide room photo, a texture close-up, your city and the finish you want. For Dundas, Hamilton or Burlington, we can discuss the removal, repair and finishing scope for your home."
+  },
+  {
+    "id": "bulkhead-removal-patio-doors",
+    "slug": "bulkhead-removal-ceiling-repair",
+    "status": "published",
+    "publicationDate": "2026-12-07",
+    "title": "Bulkhead Removal in Brampton — Project in Progress",
+    "description": "See bulkhead removal above patio doors on an ongoing Brampton project by EPF Pro Services. Ask about bulkhead removal in Brampton and Mississauga.",
+    "city": "Brampton",
+    "region": "Ontario",
+    "service": "Bulkhead removal",
+    "workCompleted": "Bulkhead removal above the patio doors",
+    "result": "Project ongoing; ceiling finishing is not yet complete",
+    "summary": "We removed the bulkhead above these patio doors at a Brampton home as part of an ongoing renovation. The photos show the removal stage, including the exposed ceiling edge where the box was attached. EPF Pro Services offers bulkhead removal in Brampton and Mississauga for homeowners looking to update an outdated ceiling detail.",
+    "cardSummary": "Bulkhead removal above patio doors at a Brampton home. See the removal stage of this ongoing renovation and ask about a similar ceiling update.",
+    "tags": [
+      "Bulkhead removal",
+      "Ceiling renovation",
+      "Drywall repair"
+    ],
+    "images": [
+      {
+        "src": "/projects/bulkhead-removal-ceiling-repair/bulkhead-opening-above-patio-doors.webp",
+        "alt": "Open strip above patio doors after bulkhead demolition, with textured ceiling remaining",
+        "caption": "Demolition stage: the opened line above the patio doors shows the area requiring repair.",
+        "width": 1200,
+        "height": 1600,
+        "group": 0,
+        "featured": true
+      },
+      {
+        "src": "/projects/bulkhead-removal-ceiling-repair/ceiling-edge-after-bulkhead-demolition.webp",
+        "alt": "Long exposed ceiling edge above double doors with protected floor below",
+        "caption": "The ceiling-to-wall junction and an opening at the left endpoint during preparation.",
+        "width": 1200,
+        "height": 1600,
+        "group": 0
+      },
+      {
+        "src": "/projects/bulkhead-removal-ceiling-repair/exposed-bulkhead-framing-and-insulation.webp",
+        "alt": "Exposed framing and insulation along a removed bulkhead beside the textured ceiling",
+        "caption": "Close view of the opened enclosure; this is a demolition detail, not a finished repair.",
+        "width": 1200,
+        "height": 1600,
+        "group": 1
+      },
+      {
+        "src": "/projects/bulkhead-removal-ceiling-repair/ceiling-repair-area-and-light-openings.webp",
+        "alt": "Textured ceiling with round light openings and a long exposed edge over patio doors",
+        "caption": "A wider view connects the repair area with the adjoining ceiling and existing light openings.",
+        "width": 1200,
+        "height": 1600,
+        "group": 1
+      },
+      {
+        "src": "/projects/bulkhead-removal-ceiling-repair/protected-room-with-textured-ceiling.webp",
+        "alt": "Room with covered furniture, protected floor and hanging light beneath textured ceiling",
+        "caption": "The protected room during the ongoing renovation, with the existing textured ceiling still visible.",
+        "width": 1200,
+        "height": 1600,
+        "group": 2
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Bulkhead removal: the work so far",
+        "paragraphs": [
+          "The bulkhead ran along the top of the wall above the patio doors. Removing it opens up that ceiling detail and is the first stage towards a cleaner, more updated appearance. The photographs show the long opening left behind, the exposed edges and the surrounding ceiling.",
+          "This project is still in progress. These are removal-stage photographs, with ceiling repairs and finishing still to follow. We will describe any later finishing work separately when it has been completed."
+        ]
+      },
+      {
+        "heading": "Updating an outdated ceiling detail",
+        "paragraphs": [
+          "A projecting bulkhead can make the top of a room feel busy. Where removal is suitable, taking it down can simplify the ceiling line. The opening then needs proper drywall repair and finishing to bring the wall and ceiling together.",
+          "We can help with bulkhead removal and discuss the patching needed afterwards. If a bulkhead has already been demolished, you can also contact us about repairing the remaining opening."
+        ],
+        "linkParagraph": [
+          "Learn more about our ",
+          {
+            "href": "/services/drywall-repair/",
+            "label": "drywall and ceiling repair services"
+          },
+          "."
+        ]
+      },
+      {
+        "heading": "Can your bulkhead be removed?",
+        "paragraphs": [
+          "The first step is to assess what the bulkhead contains. Some enclosures conceal wiring, pipes, ductwork or structural elements that must remain or need assessment by the appropriate professional. Removal options depend on the construction of your home.",
+          "Send a wide photo of the room and a closer view of the bulkhead so we can discuss your plans. Let us know whether you want removal only, removal with patching, or a broader ceiling update."
+        ]
+      },
+      {
+        "heading": "Bulkhead removal in Brampton and Mississauga",
+        "paragraphs": [
+          "EPF Pro Services offers bulkhead removal for homeowners in Brampton and Mississauga. Whether you are planning a renovation or need help after demolition has started, we are happy to discuss the next step.",
+          "Share your city, photos and the ceiling changes you have in mind. We can help you understand the removal and repair scope for your room."
+        ],
+        "linkParagraph": [
+          "Send your project details through our ",
+          {
+            "href": "/quote/",
+            "label": "bulkhead removal quote enquiry"
+          },
+          "."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "href": "/services/drywall-repair/",
+        "label": "Drywall repair after bulkhead removal"
+      },
+      {
+        "href": "/quote/",
+        "label": "Request a bulkhead removal quote"
+      }
+    ],
+    "quoteHeading": "Need bulkhead removal in Brampton or Mississauga?",
+    "quoteText": "EPF Pro Services is happy to help. Send your city, a few photos of the bulkhead and a short description of what you would like to change. We can discuss removal and the repairs needed afterwards.",
+    "projectStage": "ongoing",
+    "serviceAreas": [
+      "Brampton",
+      "Mississauga"
+    ],
+    "contentType": "progress-update"
   }
 ]

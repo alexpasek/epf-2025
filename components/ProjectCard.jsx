@@ -11,7 +11,7 @@ export default function ProjectCard({ id = 'dundas-heavy-texture-ceiling', nearb
       <ResponsiveImage src={photo.src} alt="" width={photo.width} height={photo.height} loading="lazy" sizes="(max-width: 767px) 92vw, 480px" className="h-72 w-full object-cover" />
     </Link>
     <div className="p-6 self-center">
-      <p className="text-sm font-semibold text-slate-600">{nearby ? 'Nearby project · ' : 'Completed project · '}{project.city}, Ontario</p>
+      <p className="text-sm font-semibold text-slate-600">{project.projectStage === 'ongoing' ? 'Project in progress · ' : nearby ? 'Nearby project · ' : 'Completed project · '}{project.city}, Ontario</p>
       <h3 className="mt-2 text-2xl font-bold"><Link href={projectPath(project)} className="hover:underline">{project.title}</Link></h3>
       <p className="mt-3 leading-relaxed">{project.cardSummary}</p>
       <Link href={projectPath(project)} className="mt-4 inline-block font-semibold underline underline-offset-4">View the {project.city} project →</Link>

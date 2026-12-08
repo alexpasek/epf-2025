@@ -34,7 +34,7 @@ export default async function ProjectPage({ params }) {
   if (!project) notFound();
   const url = base + projectPath(project);
   const location = [project.city, project.region].filter(Boolean).join(', ');
-  const facts = [['Project location', location], ['Work completed', project.workCompleted], ['Result', project.result]];
+  const facts = [['Project location', location], [project.projectStage === 'ongoing' ? 'Work so far' : 'Work completed', project.workCompleted], [project.projectStage === 'ongoing' ? 'Project status' : 'Result', project.result]];
   const hero = project.images.find(photo => photo.featured);
   const breadcrumbs = [{ name: 'Home', item: base + '/' }, { name: 'Our Work', item: base + '/our-work/' }, { name: project.title, item: url }];
   const schema = { '@context': 'https://schema.org', '@graph': [
@@ -47,9 +47,11 @@ export default async function ProjectPage({ params }) {
   ] };
   return <main className="mx-auto max-w-5xl px-4 py-10 text-slate-900">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
+    <nav aria-label="Breadcrumb" className="mb-6 text-sm"><Link href="/" className="underline">Home</Link> → <Link href="/our-work/" className="underline">Our Work</Link> → <span>{project.title}</span></nav>
     <header className="mb-8"><p className="font-semibold text-slate-600">Our Work · {project.city}, Ontario</p><h1 className="my-4 text-3xl font-bold leading-tight md:text-5xl">{project.title}</h1><p className="text-lg leading-relaxed">{project.summary}</p>
       <p className="mt-4 text-sm text-slate-600">By EPF Pro Services · Published <time dateTime={project.publicationDate}>{new Date(project.publicationDate + 'T12:00:00Z').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time></p>
     </header>
+    {project.tags?.length > 0 && <ul aria-label="Project services" className="mb-6 flex flex-wrap gap-2">{project.tags.map(tag => <li key={tag} className="rounded-full bg-slate-100 px-3 py-1 text-sm">{tag}</li>)}</ul>}
     <Photo photo={hero} priority />
     <dl className="my-8 grid gap-4 rounded-xl bg-slate-100 p-6 sm:grid-cols-3">
       {facts.filter(([, value]) => value).map(([term, value]) => <div key={term}><dt className="text-sm text-slate-600">{term}</dt><dd className="mt-1 font-semibold">{value}</dd></div>)}

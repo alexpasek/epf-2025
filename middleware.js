@@ -5,6 +5,8 @@ export function middleware(request) {
 
   // Keep the repair guides and the Dundas project companion guide on native routing.
   if ([
+    '/blog/drywall-repair-or-access-panel-mississauga',
+    '/blog/popcorn-ceiling-removal-before-moving-oakville',
     '/blog/ceiling-texture-matching-after-drywall-repair',
     '/blog/popcorn-ceiling-removal-with-crown-moulding',
     '/blog/drywall-repair-after-wallpaper-removal',

@@ -1,0 +1,125 @@
+Local guides: competitor topic research and editorial plan
+
+Reference inspected: https://patchdudes.com/blog/
+Top visible items: drywall repair quotes (23 Oct), ceiling water stains (20 Oct),
+concrete condo popcorn removal (16 Oct), one-day drywall repair (12 Oct),
+bathroom drywall (9 Oct). Index does not show years next to these entries;
+do not claim those dates are independently verified 2026 publication dates.
+Search retrieval may lag the live website. Individual quote page retrieval failed.
+Concrete article available through search:
+https://patchdudes.com/remove-popcorn-texture-concrete-condo-ceiling/
+Observed service phrases: drywall repair, popcorn ceiling removal, skim coating,
+ceiling repair, paint, quotes. These are observed wording, not measured traffic data.
+
+Overlap audit: EPF already covers quotes, same-day repairs, water stains, concrete
+ceilings and general post-plumbing repairs, including a Mississauga article.
+Therefore select different specific decisions, not rewritten competitor posts.
+
+Guide 1
+Topic: choosing permanent drywall repair versus a service access panel.
+Keyword: drywall repair or access panel Mississauga.
+Type: local comparison / repair decision guide.
+Intent: decide how to close an opening after plumbing work without losing access.
+Cluster/pillar: drywall repair; /services/drywall-repair/.
+Local route: /services/drywall-repair/mississauga/.
+Distinct from existing trade-cutout guide: focuses on retaining service access,
+panel clearance, specification, assembly requirements and decorating tradeoffs.
+Related links: existing Mississauga post-trade repair guide; repair quote guide;
+repair drying-time guide; /quote/.
+Featured image plan: unique generated modest laundry room with closed white access
+hatch beside washing machine, pale wall, clear access and protected floor.
+Filename: drywall-repair-access-panel-mississauga.webp.
+Alt: White access hatch on a laundry-room wall beside a washing machine.
+Caption: Generated planning illustration; not a documented EPF project.
+Supporting assets: existing repair preparation and finished-room illustrations,
+clearly identified as separate illustrations, not a before/after sequence.
+
+Guide 2
+Topic: scheduling popcorn removal between possession and moving furniture in.
+Keyword: popcorn ceiling removal before moving in Oakville.
+Type: local process / scheduling guide.
+Intent: choose scope and order work around possession, flooring, paint and movers.
+Cluster/pillar: popcorn removal; /services/popcorn-ceiling-removal/.
+Local route: /popcorn-ceiling-removal/oakville/.
+Distinct from generic time/cost guides: decisions and fallback plan at handover.
+Related links: existing painted-texture options, Oakville cost guide and /quote/.
+Featured image plan: empty modest living room with visible textured ceiling,
+protected floor, sealed doorway and plain moving boxes outside work area.
+Filename: popcorn-ceiling-removal-before-moving-oakville.webp.
+Alt: Empty living room with textured ceiling and protected floor before renovation.
+Caption: Generated planning illustration, not an EPF job or documented Oakville home.
+Supporting assets: existing preparation and smooth-ceiling illustrations.
+
+Implementation: existing fieldGuideLayout, quick answers, linked contents,
+accessible early decision lists, field notes, local service blocks, visible FAQ,
+BlogPosting/FAQPage/BreadcrumbList via existing renderer; Organization attribution.
+No keyword ribbons, fake reviews, invented local jobs or guaranteed rankings.
+Research: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+Google recommends the same helpful, accessible and technically eligible content
+for AI search. No special AI schema or guaranteed recommendations.
+Do not alter crawler policies or site navigation for these posts.
+
+Featured image generation: built-in image_gen, two separate unique images.
+Saved paths:
+public/blog/drywall-repair-access-panel-mississauga.webp
+public/blog/popcorn-ceiling-removal-before-moving-oakville.webp
+
+Final prompts:
++Create a wide landscape realistic editorial home renovation photograph, illustrative not a real project, for a Mississauga Ontario homeowner guide about drywall repair versus keeping a plumbing access panel. Show a modest clean laundry room with a white rectangular flush access hatch closed on a pale painted wall beside a washing machine, simple trim, protected floor, natural window light. Focus on usable clear space in front of hatch. No people, writing, text, logos, watermarks, exposed unsafe wiring or luxury styling. Photorealistic-natural.
+
+Create a wide landscape realistic editorial home renovation photograph, illustrative not a real project, for an Oakville Ontario homeowner guide about popcorn ceiling removal before moving in. Show an empty modest living room awaiting renovation, intact textured white ceiling clearly visible, floors neatly covered with protective paper, sealed doorway at rear, daylight from large windows, a few plain unlabelled moving boxes safely outside work area at doorway. No people, writing, text, logos, watermarks, tools in use or luxury styling. Photorealistic-natural.
+
+Additional technical reference checked:
+https://acudor.com/products/fire-rated-access-doors/fwc-5015
+https://www.acudor.com/products/fire-rated-access-doors/fw-5015
+Manufacturer distinguishes ceiling and wall access-door applications. Articles
+avoid prescribing a product or a rating for an unknown assembly.
+
+Editorial review: passed distinct-topic and existing-content overlap review;
+no competitor wording/headings copied, no claimed keyword volume, no fabricated
+projects, ratings or neighbourhood facts. Author is EPF Organization through the
+existing template. Each article exceeds 2,200 words. Images are illustrative and
+captioned accordingly. Complete generation prompts are recorded above.
+
+Local relevance: Mississauga access decisions after plumbing work; Oakville
+possession-to-move sequencing. Existing city and pillar routes are used. Neither
+article assigns an invented location to an illustration. The Our Work bulkhead
+entry remains a separate ongoing Brampton project draft.
+
+Final checks
+- npm run build passed with project and responsive-image checks. Existing remote
+  generated-post/Maps fetch warnings fell back during the build; these external
+  integrations were not changed or verified.
+- Final article counts: 2,363 and 2,419 words, excluding FAQ/metadata.
+- JavaScript parsing, source internal-link destinations, image existence and
+  photo descriptions checked. Two new sitemap entries confirmed, preserving all
+  existing sitemap entries and timestamps.
+- The final key formatting change matches the existing sitemap source scanner;
+  JavaScript evaluated successfully and next-sitemap found both new URLs.
+- Source template supports one H1, linked contents, FAQ details, descriptive alt
+  text, Organization authorship and BlogPosting/FAQPage/BreadcrumbList. Rendered
+  output and mobile/desktop appearance remain unverified.
+- Local production preview returned HTTP 500 with EMFILE (too many open files),
+  including after increasing the per-process limit and disabling its remote
+  generated-post fetch for the preview only. Browser checks could not complete.
+  No production environment variables or shared route behaviour were modified.
+- No deployment, Search Console submission or verified indexing. No framework,
+  navigation, video, performance or crawler-policy changes. Preview stopped.
+
+Files for this task: lib/december2026LocalDecisionPosts.js, lib/posts.js,
+public/blog/drywall-repair-access-panel-mississauga.webp,
+public/blog/popcorn-ceiling-removal-before-moving-oakville.webp, their generated
+public/_images variants, lib/responsiveImages.json, lib/imageDimensions.json,
+public/sitemap-0.xml and this research/review note.
+
+Publication verification — 2026-12-07 (supersedes preview limitations above)
+- Owner approved all three pages for publication together.
+- Resolved the preview rewrite loop using the existing native-route allowlist
+  in middleware.js for the two new blog URLs. No framework or video changes.
+- All three routes passed HTTP, H1, canonical, loaded-image, overflow and
+  applicable TOC/schema/FAQ checks at 390px and 1440px in Chrome.
+- npm run build and npx @cloudflare/next-on-pages@1 both exited successfully.
+- Project validation passed for the explicitly requested short ongoing update.
+- Sitemap preserves existing entries and adds the three approved URLs.
+- Publishing through GitHub main to Cloudflare Pages epf-2025. Indexing is
+  not guaranteed or claimed; no Search Console submission performed.

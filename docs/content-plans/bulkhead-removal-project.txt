@@ -1,0 +1,43 @@
+Bulkhead removal — ongoing project update
+
+Owner correction: ongoing project, focus on bulkhead removal rather than a
+completed ceiling-finishing case study. Brampton and Mississauga are included
+as service coverage. The owner confirmed the photographed job is in Brampton.
+
+The earlier long draft has been replaced with a focused progress update.
+Main keyword: bulkhead removal. Secondary terms: drywall repair after removal,
+ceiling renovation. No completed patching, smooth finish or painting is claimed.
+Five genuine photographs retained, with removal/preparation captions and alt text.
+No new menu or changes to shared layout, videos or framework dependencies.
+
+Draft path: /our-work/bulkhead-removal-ceiling-repair/
+Status: draft, not deployed. Photo location confirmed: Brampton, Ontario.
+Links: /services/drywall-repair/ and /quote/.
+Tags: Bulkhead removal, Ceiling renovation, Drywall repair (prepared data only;
+the current shared renderer does not display tags).
+
+Publication follow-up: ensure the shared page identifies this as an ongoing job,
+not a completed case study. Its current minimum-word validator targets full case
+studies; a brief progress update needs an explicit content type before publication,
+rather than silently exempting all projects. Verify local links, rendered photos,
+metadata and sitemap before deployment.
+
+Previously completed research remains applicable:
+https://developers.google.com/search/docs/essentials
+https://developers.google.com/search/docs/appearance/google-images
+Use clear task language, relevant links and descriptive captions; avoid keyword
+stuffing and promises of search rankings. No measured search volume established.
+
+Validation for this revision: JSON and image/group/link consistency checked;
+existing published-project checks passed. This is a non-public data-only revision;
+no new full build or browser review performed. Prior asset build passed.
+
+Publication revision
+Owner confirmed Brampton and explicitly requested an ongoing, focused removal
+update, then authorized publication together with the two blogs. Set contentType
+progress-update and projectStage ongoing; full completed case studies retain their
+2,200-word requirement. Progress entries must identify city, work so far and status.
+331 words in this focused update. Card and facts labels distinguish ongoing work.
+Brampton-specific drywall route is absent; main drywall service hub supplies an
+incoming contextual link. No thin local landing page created. Five genuine photos
+and service tags included. No claim that patching or final painting is complete.

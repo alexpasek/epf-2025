@@ -16,5 +16,12 @@ for (const project of selected) {
   const prose = [project.summary, ...project.sections.flatMap(section => section.paragraphs)].join(' ');
   const words = prose.match(/[\p{L}\p{N}]+(?:[’'‑-][\p{L}\p{N}]+)*/gu) || [];
   console.log(project.slug + ' — ' + words.length + ' words');
+  // The owner requested a brief ongoing-job update, not a completed case study.
+  if (project.contentType === 'progress-update') {
+    if (project.projectStage !== 'ongoing' || !project.city || !project.workCompleted || !project.result || words.length < 200) {
+      throw new Error('Progress updates require an ongoing stage, city, work/status and at least 200 words.');
+    }
+    continue;
+  }
   if (words.length < 2200) throw new Error('Project prose must contain at least 2,200 words.');
 }

@@ -541,6 +541,7 @@ export default function Page() {
 
         {/* Content Container */}
         <div className="container-x space-y-16">
+          <p className="text-lg text-gray-700">Planning repairs after demolition? See our <Link href="/our-work/bulkhead-removal-ceiling-repair/" className="font-semibold underline">bulkhead removal project in progress in Brampton</Link> and discuss the patching needed afterwards.</p>
           {/* HERO */}
           <section className="grid gap-10 lg:grid-cols-[1.2fr,0.8fr] items-center">
             <div>
