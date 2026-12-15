@@ -8,9 +8,9 @@ export const dynamic = 'force-static';
 export const revalidate = 86400;
 const SLUG = '/popcorn-ceiling-removal/oakville/';
 const BASE = SITE_URL.replace(/\/$/, '');
-const title = 'Popcorn Ceiling Removal Oakville | Level 5 Smooth Ceilings';
-const description = 'Oakville popcorn ceiling removal with HEPA dust control, Level 5 skim coating, repairs, primer and optional painting. Painted or unpainted. Request a free quote.';
-export const metadata = { title: { absolute: title }, description, alternates: { canonical: SLUG }, openGraph: { title, description, url: SLUG, type: 'website' } };
+const title = 'Popcorn Ceiling Removal Oakville | EPF Pro Services';
+const description = 'Popcorn ceiling removal in Oakville with HEPA sanding, repairs and Level 5 skim coating. Compare primer and paint options, then request a written quote.';
+export const metadata = { title: { absolute: title }, description, alternates: { canonical: SLUG }, openGraph: { title, description, url: SLUG, type: 'website' }, twitter: { card: 'summary', title, description } };
 const FAQS = [
   {
     q: "How much does popcorn ceiling removal cost in Oakville?",

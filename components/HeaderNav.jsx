@@ -263,6 +263,10 @@ export default function HeaderNav() {
           label: "Popcorn Ceiling Removal Etobicoke",
         },
         {
+          href: "/popcorn-ceiling-removal/north-york/",
+          label: "Popcorn Ceiling Removal North York",
+        },
+        {
           href: "/popcorn-ceiling-removal/grimsby/",
           label: "Popcorn Ceiling Removal Grimsby",
         },

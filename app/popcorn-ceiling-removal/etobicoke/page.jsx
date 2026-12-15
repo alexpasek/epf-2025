@@ -7,20 +7,23 @@ import LocalSignals from "@/components/LocalSignals";
 
 export const revalidate = 86400;
 
+const pageTitle = "Popcorn Ceiling Removal Etobicoke | EPF Pro Services";
+const pageDescription =
+  "Popcorn ceiling removal in Etobicoke homes and condos. Dust-controlled sanding, ceiling repairs, Level 5 skim coating and primer. Request a ceiling quote.";
+
 export const metadata = {
-  title: "Popcorn Ceiling Removal — Etobicoke | Level 5 Smooth for Homes",
-  description:
-    "Residential popcorn ceiling removal across Etobicoke: dust-controlled workflow, Level 5 skim, stain-block primer and a bright paint-ready finish. Clear schedule, tidy crews, written warranty.",
+  title: { absolute: pageTitle },
+  description: pageDescription,
   alternates: {
     canonical: "/popcorn-ceiling-removal/etobicoke/",
   },
   openGraph: {
-    title: "Popcorn Ceiling Removal — Etobicoke",
-    description:
-      "Home-focused popcorn removal with Level 5 skim, prime & paint-ready finish. Clean, contained, guaranteed.",
+    title: pageTitle,
+    description: pageDescription,
     url: "/popcorn-ceiling-removal/etobicoke/",
-    type: "article",
+    type: "website",
   },
+  twitter: { card: "summary", title: pageTitle, description: pageDescription },
   robots: { index: true, follow: true },
 };
 
@@ -141,10 +144,11 @@ export default function Page() {
               Popcorn Ceiling Removal — Etobicoke
             </h1>
             <p className="mt-3 text-gray-700">
-              Home-focused, dust-controlled workflow with{" "}
-              <strong>Level 5 skim-coat</strong>, stain-block primer and a
-              bright, even finish. Floors, stairs and furniture protected;
-              predictable schedule; tidy wrap-ups daily.
+              EPF Pro Services handles popcorn ceiling removal in Etobicoke,
+              including ceiling repairs and <strong>Level 5 skim coating</strong>.
+              We protect the room and use dust-controlled sanding. Include
+              photos of fixture openings and old patches so the quote accounts
+              for the repairs needed before primer and paint.
             </p>
             <p className="mt-3 text-sm text-gray-600">
               Need GTA-wide context? Explore our{" "}

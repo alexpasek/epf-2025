@@ -13,15 +13,11 @@ const CITY = "St. Catharines";
 const REGION = "Niagara Region";
 const PROVINCE = "Ontario";
 const SLUG = "/popcorn-ceiling-removal/st-catharines/";
-const CANONICAL =
-  "https://epfproservices.ca/popcorn-ceiling-removal/st-catharines/";
-const BASE_URL = (SITE_URL && SITE_URL.replace(/\/$/, "")) || "";
+const BASE_URL = SITE_URL.replace(/\/$/, "");
+const CANONICAL = `${BASE_URL}${SLUG}`;
 
 const phoneHref = (CONTACT && CONTACT.phoneHref) || "tel:+16479236784";
 const phoneText = (CONTACT && CONTACT.phone) || "(647) 923-6784";
-const phoneE164 = phoneHref?.startsWith("tel:")
-  ? phoneHref.replace("tel:", "")
-  : phoneHref;
 
 const NEIGHBOURHOODS = [
   ["downtown-stc", "Downtown St. Catharines"],
@@ -81,10 +77,13 @@ const FAQS = [
   },
 ];
 
+const pageTitle = "Popcorn Ceiling Removal St. Catharines | EPF Pro Services";
+const pageDescription =
+  "Popcorn ceiling removal in St. Catharines with HEPA dust control, skim coating and optional ceiling painting. Plan access, repairs and a written finish scope.";
+
 export const metadata = {
-  title: `Popcorn Ceiling Removal St. Catharines | Niagara Level 5 Finish`,
-  description:
-    "Professional popcorn ceiling removal St. Catharines homeowners rely on. HEPA dust control, Level 5 skim coat, stain-block primer, optional painting. Local popcorn ceiling contractor St. Catharines, ON.",
+  title: { absolute: pageTitle },
+  description: pageDescription,
   keywords: [
     "popcorn ceiling removal St. Catharines",
     "popcorn ceiling contractor St. Catharines",
@@ -101,9 +100,8 @@ export const metadata = {
     canonical: CANONICAL,
   },
   openGraph: {
-    title: `Popcorn Ceiling Removal St. Catharines | Level 5 Finish`,
-    description:
-      "Professional popcorn/stipple ceiling removal in St. Catharines and Niagara. HEPA dust control, Level 5 skim, stain-block primer, optional painting.",
+    title: pageTitle,
+    description: pageDescription,
     url: CANONICAL,
     siteName: "EPF Pro Services",
     locale: "en_CA",
@@ -119,9 +117,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `Popcorn Ceiling Removal St. Catharines | Professional Contractor`,
-    description:
-      "Professional popcorn ceiling removal St. Catharines with Level 5 skim coat, HEPA dust control, and optional painting.",
+    title: pageTitle,
+    description: pageDescription,
     images: socialImages([
       "https://epfproservices.com/gallery/Popcorn-ceiling-removal-stcatharines/popcorn-ceiling-removal00001.jpg",
     ]),
@@ -160,21 +157,7 @@ function SeoJsonLd() {
         "Ceiling Priming",
         "Ceiling Painting",
       ],
-      provider: {
-        "@type": "LocalBusiness",
-        name: BRAND_NAME,
-        telephone: phoneE164 || phoneText,
-        url: "https://epfproservices.ca",
-        image: "https://epfproservices.ca/logo.png",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: CITY,
-          addressRegion: PROVINCE,
-          addressCountry: "CA",
-        },
-        priceRange: "$$",
-        sameAs: ["https://maps.app.goo.gl/QkkUQQPZc6oSyvJy9"],
-      },
+      provider: { "@id": `${BASE_URL}/#org` },
       areaServed: {
         "@type": "City",
         name: `${CITY}, ${PROVINCE}`,
@@ -184,11 +167,11 @@ function SeoJsonLd() {
         "@type": "Offer",
         availability: "https://schema.org/InStock",
         priceCurrency: "CAD",
-        url: "https://epfproservices.ca/quote/",
+        url: `${BASE_URL}/quote/`,
       },
       potentialAction: {
         "@type": "RequestQuoteAction",
-        target: "https://epfproservices.ca/quote/",
+        target: `${BASE_URL}/quote/`,
       },
     },
     {
@@ -208,13 +191,13 @@ function SeoJsonLd() {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: { "@id": "https://epfproservices.ca/" },
+          item: { "@id": `${BASE_URL}/` },
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Popcorn Ceiling Removal",
-          item: { "@id": "https://epfproservices.ca/services/popcorn-ceiling-removal/" },
+          item: { "@id": `${BASE_URL}/services/popcorn-ceiling-removal/` },
         },
         {
           "@type": "ListItem",

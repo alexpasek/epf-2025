@@ -361,7 +361,7 @@ export default function Footer() {
       )}
 
       {/* SEO line */}
-      <div className="container-x pt-6">
+      <div className="container-x pt-6" data-nosnippet="">
         <p className="text-sm text-gray-700">{seoLine}</p>
       </div>
 
@@ -422,7 +422,7 @@ export default function Footer() {
             {contactLinks}
           </div>
 
-          <div className="mt-4 text-sm">
+          <div className="mt-4 text-sm" data-nosnippet="">
             <div className="font-medium text-gray-900">
               {isDrywallInstallationPage
                 ? "Drywall installation service hubs"
@@ -454,7 +454,7 @@ export default function Footer() {
         </div>
 
         {/* Branded, fancy maps */}
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-2" data-nosnippet="">
           <div className="font-semibold text-lg">
             {isDrywallInstallationPage
               ? "Drywall Installation Service Hubs"

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { CONTACT } from "@/app/config";
 import AuthorityClusterBlock from "@/components/AuthorityClusterBlock/AuthorityClusterBlock";
 import { ServiceCopy } from "@/components/LocalSEOCopy";
-import { cities } from "@/data/cities";
+import { popcornServiceAreas } from "@/data/popcornServiceAreas";
 import QuoteForm from "@/components/QuoteForm";
 import {
   videoEmbedUrl,
@@ -65,7 +65,7 @@ export const metadata = {
 };
 
 function JsonLd() {
-  const areaServed = cities.map((c) => c.name);
+  const areaServed = popcornServiceAreas.map((c) => c.name);
   const phoneText = CONTACT?.phone || "(647) 923-6784";
   const phoneHref = CONTACT?.phoneHref || "tel:+16479236784";
 
@@ -108,13 +108,6 @@ function JsonLd() {
           image: "/logo.png",
           sameAs: ["https://maps.app.goo.gl/QkkUQQPZc6oSyvJy9"],
           priceRange: "$$",
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: "4.9",
-            reviewCount: "127",
-            bestRating: "5",
-            worstRating: "1",
-          },
           address: {
             "@type": "PostalAddress",
             addressRegion: "ON",
@@ -361,10 +354,10 @@ export default function Page() {
         <div className="container mx-auto px-4 pb-12 relative z-10">
           <div className="max-w-7xl mx-auto">
             <p className="text-center text-gray-400 mb-4 text-sm font-semibold">
-              SERVING THE GREATER TORONTO AREA
+              SERVING THE GTA, HAMILTON & NIAGARA
             </p>
             <div className="flex flex-wrap justify-center gap-3">
-              {cities.slice(0, 10).map((c) => (
+              {popcornServiceAreas.map((c) => (
                 <Link
                   key={c.slug}
                   href={`/popcorn-ceiling-removal/${c.slug}/`}
@@ -374,7 +367,7 @@ export default function Page() {
                 </Link>
               ))}
               <Link
-                href="/services/popcorn-ceiling-removal/"
+                href="/popcorn-ceiling-removal/"
                 className="px-4 py-2 bg-blue-500/20 hover:bg-blue-500/30 backdrop-blur border border-blue-400/30 rounded-full text-blue-300 text-sm font-semibold transition"
               >
                 View All Areas →
@@ -1172,29 +1165,29 @@ export default function Page() {
           {/* All Cities Grid */}
           <div className="bg-gray-50 rounded-2xl p-8 border-2 border-gray-200">
             <h3 className="text-2xl font-bold text-center mb-6">
-              All GTA Service Areas
+              GTA, Hamilton and Niagara Service Areas
             </h3>
             <p className="text-center text-gray-600 mb-8">
-              Expert <strong>popcorn ceiling contractors</strong> serving:
-              Toronto (Annex, Leaside, The Beaches, High Park, North York,
-              Etobicoke, Scarborough), Mississauga (Port Credit, Clarkson, Erin
-              Mills), Oakville, Burlington, Milton, Hamilton, Stoney Creek,
-              Ancaster, Grimsby, Vaughan, Richmond Hill, Markham, and
-              surrounding areas.
+              Expert <strong>popcorn ceiling contractors</strong> serving:{" "}
+              {popcornServiceAreas.map((city) => city.name).join(", ")}, including
+              neighbourhoods such as Port Credit, Erin Mills, Dundas, Ancaster
+              and Stoney Creek. We also serve Vaughan, Richmond Hill, Markham
+              and surrounding areas. Select your city to plan the work around
+              your home and access requirements.
             </p>
             <p className="text-center text-gray-600 mb-8 max-w-3xl mx-auto">
               Looking for local service? See our{" "}
               <Link
-                href="/popcorn-ceiling-removal/hamilton/"
+                href="/popcorn-ceiling-removal/"
                 className="text-blue-600 font-semibold hover:underline"
               >
-                popcorn ceiling removal in Hamilton
+                popcorn ceiling removal service areas
               </Link>{" "}
-              page for neighbourhood coverage, project context, and city-specific
-              pricing notes across Ancaster, Dundas, and Stoney Creek.
+              directory for city and neighbourhood coverage, preparation details
+              and the information to send for a local quote.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
-              {cities.map((c) => (
+              {popcornServiceAreas.map((c) => (
                 <Link
                   key={c.slug}
                   href={`/popcorn-ceiling-removal/${c.slug}/`}
@@ -1206,7 +1199,7 @@ export default function Page() {
             </div>
             <div className="mt-8 text-center">
               <Link
-                href="/services/popcorn-ceiling-removal/"
+                href="/popcorn-ceiling-removal/"
                 className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white font-bold rounded-full transition shadow-lg hover:shadow-xl"
               >
                 Browse All Service Areas →

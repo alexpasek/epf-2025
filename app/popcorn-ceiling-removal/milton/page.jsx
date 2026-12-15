@@ -86,10 +86,13 @@ const FAQS = [
   },
 ];
 
+const pageTitle = "Popcorn Ceiling Removal Milton | EPF Pro Services";
+const pageDescription =
+  "Popcorn ceiling removal in Milton with stair and floor protection, HEPA sanding and Level 5 skim coating. Choose a primed or painted finish in your quote.";
+
 export const metadata = {
-  title: `Popcorn Ceiling Removal Milton | Professional Ceiling Contractors`,
-  description:
-    "Professional popcorn ceiling removal in Milton. Expert ceiling texture removal, Level 5 smooth finish, HEPA dust control. Serving Old Milton, Beaty, Dempsey. Free quotes, 3-year warranty.",
+  title: { absolute: pageTitle },
+  description: pageDescription,
   keywords: [
     "popcorn ceiling removal milton",
     "ceiling contractor milton",
@@ -100,12 +103,12 @@ export const metadata = {
   ],
   alternates: { canonical: SLUG },
   openGraph: {
-    title: `Popcorn Ceiling Removal Milton | Professional Ceiling Contractors`,
-    description:
-      "Professional popcorn ceiling removal in Milton. Level 5 smooth finish, HEPA dust control, 3-year warranty. Serving all Milton neighbourhoods.",
+    title: pageTitle,
+    description: pageDescription,
     url: SLUG,
     type: "website",
   },
+  twitter: { card: "summary", title: pageTitle, description: pageDescription },
   robots: { index: true, follow: true },
 };
 
@@ -260,10 +263,10 @@ export default function Page() {
             </h1>
 
             <p className="text-xl md:text-2xl mb-8 text-gray-100 leading-relaxed">
-              Looking to remove popcorn ceilings in Milton? Our professional
-              team delivers smooth Level 5 finishes with HEPA dust control for
-              homes throughout Old Milton, Beaty, Dempsey, and surrounding
-              neighbourhoods.
+              EPF Pro Services provides popcorn ceiling removal in Milton with
+              stair and floor protection, HEPA-assisted sanding and Level 5 skim
+              coating. We plan access, repairs and drying time, then quote the
+              primed or painted finish you want.
             </p>
 
             <ul className="flex flex-wrap justify-center gap-3 mb-10 text-base md:text-lg">

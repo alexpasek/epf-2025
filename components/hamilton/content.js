@@ -16,8 +16,10 @@ export const imageAlts = {
 export const altFor = src => imageAlts[src.split('/').pop().replace('.png','')];
 export function areaMetadata(area, type) {
   const s = services[type];
-  const title = `${s.name} ${area.name} | EPF`;
-  const description = `${s.name} in ${area.name}, Hamilton. ${type === 'popcorn' ? area.popcornFocus : area.focus}. Explore scope, finish options and the details to send for an itemized quote.`;
+  const title = `${s.name} ${area.name} | EPF Pro Services`;
+  const description = type === 'popcorn'
+    ? `Popcorn ceiling removal in ${area.name}, Hamilton. ${area.popcornFocus}; room protection, HEPA sanding and smooth refinishing. Get an EPF quote.`
+    : `${s.name} in ${area.name}, Hamilton. ${area.focus}. Explore scope, finish options and the details to send for an itemized quote.`;
   const url = `${base}${s.hub}${area.slug}/`;
   const images = socialImages([{url: area.image, alt: altFor(area.image)}]);
   return {title:{absolute:title},description,alternates:{canonical:url},robots:{index:true,follow:true},openGraph:{title,description,url,type:'website',locale:'en_CA',images},twitter:{card:'summary_large_image',title,description,images:images.map(i=>i.url)}};

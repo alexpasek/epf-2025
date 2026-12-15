@@ -85,10 +85,13 @@ const FAQS = [
   },
 ];
 
+const pageTitle = "Popcorn Ceiling Removal Burlington | EPF Pro Services";
+const pageDescription =
+  "Popcorn ceiling removal in Burlington homes and condos. Room protection, HEPA sanding, Level 5 skim coating and optional painting. Get an itemized quote.";
+
 export const metadata = {
-  title: `Popcorn Ceiling Removal Burlington, ON | Licensed Ceiling Contractor`,
-  description:
-    "Burlington popcorn/stipple/stucco ceiling removal with sealed rooms, HEPA sanding, Level 5 skim coat, stain-block primer and optional ceiling painting. Fast quotes.",
+  title: { absolute: pageTitle },
+  description: pageDescription,
   keywords: [
     "popcorn ceiling removal Burlington",
     "ceiling contractor Burlington",
@@ -107,12 +110,12 @@ export const metadata = {
   ],
   alternates: { canonical: SLUG },
   openGraph: {
-    title: `Popcorn Ceiling Removal in Burlington, ON | Level 5 Finish`,
-    description:
-      "House-friendly dust control, HEPA sanding, full-field Level 5 skim coat, stain-block primer and optional painting for Burlington homes and condos.",
+    title: pageTitle,
+    description: pageDescription,
     url: SLUG,
     type: "website",
   },
+  twitter: { card: "summary", title: pageTitle, description: pageDescription },
   robots: { index: true, follow: true },
 };
 
@@ -259,9 +262,10 @@ export default function Page() {
             </h1>
 
             <p className="text-xl md:text-2xl mb-8 text-gray-100 leading-relaxed">
-              Smooth, modern ceilings with <strong>HEPA dust control</strong>{" "}
-              and a <strong>Level 5 skim coat</strong> finish that looks clean
-              under pot lights.
+              EPF Pro Services removes popcorn ceilings in Burlington homes and
+              condos with room protection, <strong>HEPA-assisted sanding</strong>{" "}
+              and <strong>Level 5 skim coating</strong>. Compare the repairs,
+              primer and optional painting included in your ceiling quote.
             </p>
 
             <ul className="flex flex-wrap justify-center gap-3 mb-10 text-base md:text-lg">

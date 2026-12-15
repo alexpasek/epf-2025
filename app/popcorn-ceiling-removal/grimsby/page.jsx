@@ -13,13 +13,11 @@ const CITY = "Grimsby";
 const REGION = "Niagara Region";
 const PROVINCE = "Ontario";
 const SLUG = "/popcorn-ceiling-removal/grimsby/";
-const BASE_URL = (SITE_URL && SITE_URL.replace(/\/$/, "")) || "";
+const BASE_URL = SITE_URL.replace(/\/$/, "");
+const CANONICAL = `${BASE_URL}${SLUG}`;
 
 const phoneHref = (CONTACT && CONTACT.phoneHref) || "tel:+16479236784";
 const phoneText = (CONTACT && CONTACT.phone) || "(647) 923-6784";
-const phoneE164 = phoneHref?.startsWith("tel:")
-  ? phoneHref.replace("tel:", "")
-  : phoneHref;
 
 const NEIGHBOURHOODS = [
   ["downtown-grimsby", "Downtown Grimsby"],
@@ -75,10 +73,13 @@ const FAQS = [
   },
 ];
 
+const pageTitle = "Popcorn Ceiling Removal Grimsby | EPF Pro Services";
+const pageDescription =
+  "Popcorn ceiling removal in Grimsby with room protection, HEPA sanding, ceiling repairs and smooth finishes. Send photos and room sizes for a written quote.";
+
 export const metadata = {
-  title: `Popcorn Ceiling Removal Grimsby, ON | Professional Ceiling Contractor`,
-  description:
-    "Professional popcorn ceiling removal in Grimsby, Ontario. HEPA dust control, Level 5 skim coat finish, stain-block primer & optional painting. Free quotes. Call (647) 923-6784.",
+  title: { absolute: pageTitle },
+  description: pageDescription,
   keywords: [
     // KEEP & PRIORITIZE (Grimsby, ON)
     "popcorn ceiling removal Grimsby ON",
@@ -100,13 +101,12 @@ export const metadata = {
     "Niagara Region popcorn ceiling removal",
   ],
   alternates: { 
-    canonical: "https://epfproservices.ca/popcorn-ceiling-removal/grimsby/" 
+    canonical: CANONICAL
   },
   openGraph: {
-    title: `Popcorn Ceiling Removal Grimsby, Ontario | Level 5 Finish`,
-    description:
-      "Professional popcorn ceiling removal in Grimsby. HEPA dust control, Level 5 skim coat, stain-block primer & optional painting. Serving Niagara Region.",
-    url: "https://epfproservices.ca/popcorn-ceiling-removal/grimsby/",
+    title: pageTitle,
+    description: pageDescription,
+    url: CANONICAL,
     siteName: "EPF Pro Services",
     locale: "en_CA",
     type: "website",
@@ -121,9 +121,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `Popcorn Ceiling Removal Grimsby, ON | Professional Contractor`,
-    description:
-      "Professional popcorn ceiling removal in Grimsby. HEPA dust control, Level 5 skim coat finish. Free quotes.",
+    title: pageTitle,
+    description: pageDescription,
     images: socialImages(["https://epfproservices.com/gallery/PopcornCeilingRemoval/popcorn-ceiling-removal1.jpg"]),
   },
   robots: { 
@@ -159,36 +158,22 @@ function SeoJsonLd() {
         "Ceiling Priming",
         "Ceiling Painting",
       ],
-      provider: {
-        "@type": "LocalBusiness",
-        name: BRAND_NAME,
-        telephone: phoneE164 || phoneText,
-        url: "https://epfproservices.ca",
-        image: "https://epfproservices.ca/logo.png",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: CITY,
-          addressRegion: PROVINCE,
-          addressCountry: "CA",
-        },
-        priceRange: "$$",
-        sameAs: ["https://maps.app.goo.gl/QkkUQQPZc6oSyvJy9"],
-      },
+      provider: { "@id": `${BASE_URL}/#org` },
       areaServed: { 
         "@type": "City", 
         name: `${CITY}, ${PROVINCE}`,
         "@id": "https://www.wikidata.org/wiki/Q1011112"
       },
-      url: "https://epfproservices.ca/popcorn-ceiling-removal/grimsby/",
+      url: CANONICAL,
       offers: {
         "@type": "Offer",
         availability: "https://schema.org/InStock",
         priceCurrency: "CAD",
-        url: "https://epfproservices.ca/quote/",
+        url: `${BASE_URL}/quote/`,
       },
       potentialAction: {
         "@type": "RequestQuoteAction",
-        target: "https://epfproservices.ca/quote/",
+        target: `${BASE_URL}/quote/`,
       },
     },
     {
@@ -208,19 +193,19 @@ function SeoJsonLd() {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: { "@id": "https://epfproservices.ca/" },
+          item: { "@id": `${BASE_URL}/` },
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Popcorn Ceiling Removal",
-          item: { "@id": "https://epfproservices.ca/services/popcorn-ceiling-removal/" },
+          item: { "@id": `${BASE_URL}/services/popcorn-ceiling-removal/` },
         },
         {
           "@type": "ListItem",
           position: 3,
           name: CITY,
-          item: { "@id": "https://epfproservices.ca/popcorn-ceiling-removal/grimsby/" },
+          item: { "@id": CANONICAL },
         },
       ],
     },

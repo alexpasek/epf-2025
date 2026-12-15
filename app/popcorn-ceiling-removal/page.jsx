@@ -1,17 +1,17 @@
 import Link from "next/link";
-import { cities } from "@/data/cities";
+import { popcornServiceAreas } from "@/data/popcornServiceAreas";
 
 export const revalidate = 86400;
 
 export const metadata = {
-  title: "Popcorn Ceiling Removal — Service Areas (GTA)",
+  title: "Popcorn Ceiling Removal — GTA, Hamilton & Niagara Service Areas",
   description:
-    "Find popcorn ceiling removal in your city. Dust-controlled workflow, Level 5 skim, stain-block primer and a bright paint-ready finish across the GTA.",
+    "Find popcorn ceiling removal in your city across the GTA, Hamilton, Grimsby and St. Catharines. Compare scope, smooth ceiling finishes and request a quote.",
   alternates: { canonical: "/popcorn-ceiling-removal/" },
   openGraph: {
-    title: "Popcorn Ceiling Removal — Service Areas (GTA)",
+    title: "Popcorn Ceiling Removal — GTA, Hamilton & Niagara Service Areas",
     description:
-      "Choose your city or neighbourhood for Level 5 smooth ceilings. Clean, contained, guaranteed.",
+      "Choose your city or neighbourhood for dust-controlled popcorn removal, ceiling repairs and smooth ceiling finishing.",
     url: "/popcorn-ceiling-removal/",
     type: "website",
   },
@@ -32,7 +32,7 @@ export default function Page() {
       </header>
 
       <section className="mt-6 space-y-6">
-        {cities.map((c) => (
+        {popcornServiceAreas.map((c) => (
           <div key={c.slug} className="card p-6 bg-white">
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-xl font-semibold">{c.name}</h2>
@@ -70,7 +70,7 @@ export default function Page() {
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             name: "Popcorn Ceiling Removal — Service Areas",
-            hasPart: cities.map((c) => ({
+            hasPart: popcornServiceAreas.map((c) => ({
               "@type": "Service",
               name: `Popcorn Ceiling Removal in ${c.name}`,
               areaServed: c.name,

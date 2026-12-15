@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { cities } from "@/data/cities";
+import { popcornServiceAreas } from "@/data/popcornServiceAreas";
 
 export const revalidate = 86400;
 
@@ -9,7 +9,7 @@ export const metadata = {
     "Browse all cities and neighbourhoods we serve for popcorn ceiling removal. Dust-contained, Level 5 skim-coat, prime & paint.",
   alternates: { canonical: "/service-areas/popcorn" },
   openGraph: {
-    title: "Popcorn Ceiling Removal — Service Areas (GTA)",
+    title: "Popcorn Ceiling Removal — GTA, Hamilton & Niagara Service Areas",
     description:
       "Choose your city or neighbourhood to see process, photos, and get a fast quote for popcorn ceiling removal.",
     url: "/service-areas/popcorn",
@@ -36,7 +36,7 @@ export default function Page() {
       <section className="mt-8">
         <h2 className="text-2xl font-semibold">Cities</h2>
         <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          {cities.map((c) => (
+          {popcornServiceAreas.map((c) => (
             <Link
               key={c.slug}
               href={`/popcorn-ceiling-removal/${c.slug}/`}
@@ -53,7 +53,7 @@ export default function Page() {
         <h2 className="text-2xl font-semibold">All Neighbourhoods</h2>
 
         <div className="mt-6 space-y-4">
-          {cities.map((c) => {
+          {popcornServiceAreas.map((c) => {
             const hasHoods = c && c.neighborhoods && c.neighborhoods.length > 0;
             if (!hasHoods) return null;
 
@@ -95,7 +95,7 @@ export default function Page() {
             "@type": "CollectionPage",
             name: "Popcorn Ceiling Removal — Service Areas",
             url: "/service-areas/popcorn",
-            hasPart: cities.map((c) => ({
+            hasPart: popcornServiceAreas.map((c) => ({
               "@type": "CollectionPage",
               name: `Popcorn Ceiling Removal in ${c.name}`,
               url: `/popcorn-ceiling-removal/${c.slug}`,

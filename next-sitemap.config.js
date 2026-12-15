@@ -76,6 +76,10 @@ module.exports = {
         "/500",
         "/seo",
         "/seo-blog-agent",
+        "/popcorn-removal",
+        "/popcorn-removal/*",
+        "/service-areas",
+        "/service-areas/*",
         "/locations/drywall-repair",
         "/locations/popcorn-ceiling-removal",
         "/locations/popcorn-ceiling-removal-*",
@@ -83,6 +87,10 @@ module.exports = {
 
     // Transform function for discovered pages
     transform: async(config, path) => {
+        // Existing redirects and noindexed directories are not canonical search URLs.
+        if (/^\/(?:popcorn-removal|service-areas)(?:\/|$)/.test(path)) {
+            return null;
+        }
         // Skip template/bracket routes 
         if (isConsolidated(path)) return null;
         if (path.includes("[") || path.includes("]")) {

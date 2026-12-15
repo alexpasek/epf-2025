@@ -7,18 +7,21 @@ import LocalSignals from "@/components/LocalSignals";
 
 export const revalidate = 86400;
 
+const pageTitle = "Popcorn Ceiling Removal Toronto | EPF Pro Services";
+const pageDescription =
+  "Popcorn ceiling removal in Toronto homes and condos, with room protection, HEPA sanding, repairs and Level 5 skim coating. Request a written ceiling quote.";
+
 export const metadata = {
-  title: "Popcorn Ceiling Removal — Toronto | Level 5 Smooth for Homes",
-  description:
-    "Residential popcorn ceiling removal across Toronto: dust-controlled workflow, Level 5 skim, stain-block primer and a bright paint-ready finish. Clear schedule, tidy crews, written warranty.",
+  title: { absolute: pageTitle },
+  description: pageDescription,
   alternates: { canonical: "/popcorn-ceiling-removal/toronto/" },
   openGraph: {
-    title: "Popcorn Ceiling Removal — Toronto",
-    description:
-      "Home-focused popcorn removal with Level 5 skim, prime & paint-ready finish. Clean, contained, guaranteed.",
+    title: pageTitle,
+    description: pageDescription,
     url: "/popcorn-ceiling-removal/toronto/",
-    type: "article",
+    type: "website",
   },
+  twitter: { card: "summary", title: pageTitle, description: pageDescription },
   robots: { index: true, follow: true },
 };
 
@@ -142,10 +145,11 @@ export default function Page() {
               Popcorn Ceiling Removal — Toronto
             </h1>
             <p className="mt-3 text-gray-700">
-              Home-focused, dust-controlled workflow with{" "}
-              <strong>Level 5 skim-coat</strong>, stain-block primer and a
-              bright, even finish. Floors, stairs and furniture protected;
-              predictable schedule; tidy wrap-ups daily.
+              EPF Pro Services removes popcorn ceilings in Toronto homes and
+              condos with room protection, HEPA-assisted sanding and{" "}
+              <strong>Level 5 skim coating</strong>. Tell us about access,
+              furnishings and the finish you want so repairs, primer and painting
+              can be clearly included in your quote.
             </p>
             <p className="mt-3 text-sm text-gray-600">
               Need the complete rundown? Review our{" "}

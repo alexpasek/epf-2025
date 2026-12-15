@@ -2,7 +2,7 @@ import Link from "next/link";
 import { existsSync } from "fs";
 import path from "path";
 import { notFound } from "next/navigation";
-import { CONTACT } from "@/app/config";
+import { CONTACT, SITE_URL } from "@/app/config";
 import { cities } from "@/data/cities";
 import { buildPopcornHoodCopy } from "@/lib/seoCopy";
 
@@ -37,30 +37,24 @@ export function generateStaticParams() {
 export const revalidate = 86400;
 export const dynamicParams = false;
 
-function titleCase(slug = "") {
-  return slug
-    .split("-")
-    .map((s) => (s ? s[0].toUpperCase() + s.slice(1) : s))
-    .join(" ");
-}
-
 export async function generateMetadata({ params }) {
   const { city, neighborhood } = await params; // Next 15 requires await
   const c = cities.find((x) => x.slug === city);
-  if (!c) return {};
+  const area = c?.neighborhoods?.find((n) => n.slug === neighborhood);
+  if (!area) return {};
 
-  const hoodName = titleCase(neighborhood);
+  const hoodName = area.name;
   const cityName = c.name;
   const url = `/popcorn-ceiling-removal/${city}/${neighborhood}/`;
 
-  const title = `Popcorn Ceiling Removal — ${hoodName}, ${cityName} | Level 5 Smooth`;
-  const description = `${hoodName}, ${cityName} popcorn ceiling removal: dust-controlled workflow, Level 5 skim, stain-block primer and a bright, even finish. Clear scope, tidy crew, written warranty.`;
+  const title = `Popcorn Ceiling Removal ${hoodName}, ${cityName} | EPF`;
+  const description = `Popcorn ceiling removal in ${hoodName}, ${cityName}. Room protection, HEPA-assisted sanding and smooth skim coating. Ask EPF for a room-specific quote.`;
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: "article" },
+    openGraph: { title, description, url, type: "website" },
     robots: { index: true, follow: true },
   };
 }
@@ -70,16 +64,44 @@ const phoneHref = (CONTACT && CONTACT.phoneHref) || "tel:+16479236784";
 export default async function Page({ params }) {
   const { city, neighborhood } = await params; // Next 15 requires await
   const c = cities.find((x) => x.slug === city);
-  if (!c) return notFound();
+  const area = c?.neighborhoods?.find((n) => n.slug === neighborhood);
+  if (!area) return notFound();
 
-  const hoodName = titleCase(neighborhood);
+  const hoodName = area.name;
   const copy = buildPopcornHoodCopy(city, neighborhood);
   const nearby = (c.neighborhoods || [])
     .filter((x) => x.slug !== neighborhood)
     .slice(0, 6);
+  const base = SITE_URL.replace(/\/$/, "");
+  const url = `${base}/popcorn-ceiling-removal/${city}/${neighborhood}/`;
+  const breadcrumbs = [
+    { name: "Popcorn ceiling removal", item: `${base}/services/popcorn-ceiling-removal/` },
+    { name: c.name, item: `${base}/popcorn-ceiling-removal/${city}/` },
+    { name: hoodName, item: url },
+  ];
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service", "@id": `${url}#service`, url,
+        name: `Popcorn ceiling removal in ${hoodName}, ${c.name}`,
+        serviceType: "Popcorn ceiling removal and smooth ceiling refinishing",
+        provider: { "@id": `${base}/#org` },
+        areaServed: { "@type": "Place", name: hoodName, containedInPlace: { "@type": "City", name: c.name } },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbs.map((item, index) => ({ "@type": "ListItem", position: index + 1, ...item })),
+      },
+    ],
+  };
 
   return (
     <div className="container-x mx-auto px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+      <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap gap-2 text-sm">
+        {breadcrumbs.map((item, index) => <span key={item.item}>{index > 0 && " / "}{index === breadcrumbs.length - 1 ? <span aria-current="page">{item.name}</span> : <Link href={item.item} className="underline">{item.name}</Link>}</span>)}
+      </nav>
       <header className="max-w-5xl">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
@@ -109,8 +131,8 @@ export default async function Page({ params }) {
           <a href="#highlights" className="underline-offset-2 hover:underline">
             Why us
           </a>
-          <a href="#recent" className="underline-offset-2 hover:underline">
-            Recent
+          <a href="#estimate" className="underline-offset-2 hover:underline">
+            Plan your quote
           </a>
           <a href="#faq" className="underline-offset-2 hover:underline">
             FAQs
@@ -133,9 +155,11 @@ export default async function Page({ params }) {
         })}
       </section>
 
-      <section id="recent" className="prose max-w-none mt-10">
-        <h2>Recent in {hoodName}</h2>
-        <p>{copy.recent}</p>
+      <section id="estimate" className="prose max-w-none mt-10">
+        <h2>Prepare for your {hoodName} ceiling quote</h2>
+        <p>Send wide room photos, a texture close-up, approximate dimensions and the finish you want. Include the ceiling height, any previous leaks or repairs, and whether furniture will remain in the room. For a condo, share the building’s work hours and access requirements.</p>
+        <p>Ask for removal or suitable resurfacing, repairs, skim coating, primer and final painting to be identified in the scope. These stages affect both price and timing. See our <Link href={`/popcorn-ceiling-removal/${c.slug}/`}>{c.name} ceiling service</Link> for the full local service details.</p>
+        <p>Leave older or unidentified texture undisturbed until a qualified professional has assessed any asbestos concerns. Ordinary dust-controlled sanding is not asbestos removal.</p>
       </section>
 
       {nearby.length > 0 && (
@@ -160,15 +184,15 @@ export default async function Page({ params }) {
         {[
           {
             q: `Is the process dust-controlled in ${hoodName}?`,
-            a: "Yes—containment, vent masking, and HEPA vacuum-assist sanding keep non-work rooms clean.",
+            a: "We use containment, floor and vent protection, and HEPA-assisted sanding to reduce dust. The protection and cleanup scope is agreed before work starts; ordinary renovation work is not dust-free.",
           },
           {
             q: "Can you handle heavily painted texture?",
-            a: "We test first. If scraping risks damage, we encapsulate and then Level 5 skim for a uniform surface.",
+            a: "We assess the paint layers, surface stability and material history before recommending removal or suitable resurfacing. Suspect materials require professional assessment before disturbance.",
           },
           {
             q: "Do you blend pot-light cutouts and patches?",
-            a: "Yes—we feather around fixtures and seams during the skim so they disappear after primer.",
+            a: "We can include fixture openings, damaged joints and patches in the repair scope. The surrounding surface and lighting help determine how much skim coating and painting is needed for a consistent finish.",
           },
         ].map((f, i) => (
           <details key={i} className="card p-6 bg-white mt-4">

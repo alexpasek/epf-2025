@@ -7,20 +7,23 @@ import LocalSignals from "@/components/LocalSignals";
 
 export const revalidate = 86400;
 
+const pageTitle = "Popcorn Ceiling Removal North York | EPF Pro Services";
+const pageDescription =
+  "Popcorn ceiling removal in North York, with room protection and HEPA sanding. Plan ceiling repairs, Level 5 skim coating and a paint-ready finish. Get a quote.";
+
 export const metadata = {
-  title: "Popcorn Ceiling Removal — North York | Level 5 Smooth for Homes",
-  description:
-    "Residential popcorn ceiling removal across North York: dust-controlled workflow, Level 5 skim, stain-block primer and a bright paint-ready finish. Clear schedule, tidy crews, written warranty.",
+  title: { absolute: pageTitle },
+  description: pageDescription,
   alternates: {
     canonical: "/popcorn-ceiling-removal/north-york/",
   },
   openGraph: {
-    title: "Popcorn Ceiling Removal — North York",
-    description:
-      "Home-focused popcorn removal with Level 5 skim, prime & paint-ready finish. Clean, contained, guaranteed.",
+    title: pageTitle,
+    description: pageDescription,
     url: "/popcorn-ceiling-removal/north-york/",
-    type: "article",
+    type: "website",
   },
+  twitter: { card: "summary", title: pageTitle, description: pageDescription },
   robots: { index: true, follow: true },
 };
 
@@ -141,10 +144,11 @@ export default function Page() {
               Popcorn Ceiling Removal — North York
             </h1>
             <p className="mt-3 text-gray-700">
-              Home-focused, dust-controlled workflow with{" "}
-              <strong>Level 5 skim-coat</strong>, stain-block primer and a
-              bright, even finish. Floors, stairs and furniture protected;
-              predictable schedule; tidy wrap-ups daily.
+              EPF Pro Services provides popcorn ceiling removal in North York
+              with room protection, HEPA-assisted sanding and{" "}
+              <strong>Level 5 skim coating</strong>. We assess the texture,
+              repairs and room lighting before agreeing on the finishing scope,
+              from a primed surface to optional ceiling painting.
             </p>
             <p className="mt-3 text-sm text-gray-600">
               Curious about the full process? See our{" "}

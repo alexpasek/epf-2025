@@ -13,22 +13,23 @@ const ORG_ID = `${BASE_URL}/#org`;
 
 export const revalidate = 86400;
 
+const pageTitle = "Popcorn Ceiling Removal Mississauga | EPF Pro Services";
+const pageDescription =
+  "Popcorn ceiling removal in Mississauga, including painted texture, ceiling repairs and Level 5 skim coating. Dust-controlled work and clear finishing quotes.";
+
 export const metadata = {
-  title:
-    "Popcorn Ceiling Removal Mississauga | Stipple & Stucco Removal Experts",
-  description:
-    "Mississauga popcorn, stipple & stucco ceiling removal – dust-free scraping, Level 5 skim coat, 3-year warranty. Local, insured contractors transforming textured ceilings to smooth in Port Credit, Streetsville, Erin Mills & all Mississauga neighborhoods.",
+  title: { absolute: pageTitle },
+  description: pageDescription,
   alternates: {
     canonical: PAGE_PATH,
   },
   openGraph: {
-    title:
-      "Popcorn Ceiling Removal Mississauga | Stipple & Stucco Removal Experts",
-    description:
-      "Mississauga popcorn, stipple & stucco ceiling removal – dust-free scraping, Level 5 skim coat, 3-year warranty. Local, insured contractors transforming textured ceilings to smooth in every neighborhood.",
+    title: pageTitle,
+    description: pageDescription,
     url: PAGE_URL,
     type: "website",
   },
+  twitter: { card: "summary", title: pageTitle, description: pageDescription },
   robots: { index: true, follow: true },
 };
 
@@ -348,6 +349,12 @@ export default function Page() {
                   From Popcorn to
                   <br />
                   Smooth in No Time!
+                </p>
+                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#eaf7f1]">
+                  EPF Pro Services handles popcorn ceiling removal in Mississauga
+                  with room protection, dust-controlled sanding, ceiling repairs
+                  and Level 5 skim coating. We assess painted texture and agree
+                  on the primer or painted finish before work begins.
                 </p>
 
                 <div className="mt-5 overflow-hidden rounded-sm border border-white/30 bg-[#184f42]/60 p-2">
