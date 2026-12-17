@@ -30,6 +30,32 @@ From the repository root, run:
 
 The collector accepts `--as-of YYYY-MM-DD` for a reproducible review and `--output /absolute/file.json` for an explicit private report path. Keep that output outside this public repository. Record the actual collection result; an empty response or failed connection is not zero traffic.
 
+## Direct Search Console access
+
+Use the separately approved `webmasters.readonly` credentials at `/Users/alex/.local/share/epf-google-search-console/credentials.json`; do not replace the GA credentials. Reuse the existing analytics Python environment:
+
+```bash
+/Users/alex/.local/share/epf-google-analytics/venv/bin/python -B scripts/search-console-review.py
+```
+
+The collector accepts `--as-of YYYY-MM-DD` (Pacific calendar date), `--site` (an exact accessible EPF property), `--output /absolute/private/file.json`, and `--max-rows` (100–50,000; default 2,000 detailed rows per report and window). Its default private output is `~/.local/share/epf-google-search-console/reports/search-console-review-YYYY-MM-DD.json`, written atomically with file mode `0600`. Keep queries, page-level metrics and complete reports outside Git and public documentation, even after sanitization.
+
+**Connection status, December 16, 2026:** direct API access and a completed private collection are verified. `sites.list` returned `siteOwner` access for both `sc-domain:epfproservices.com` and `https://epfproservices.com/`; the collector selected the domain property. The report at `/Users/alex/.local/share/epf-google-search-console/reports/search-console-review-2026-12-16.json` has file mode `0600` and contains all six core reports for both comparison windows. Optional sitemap and generative AI requests also succeeded. If `SERVICE_DISABLED` recurs, check that the Search Console API is enabled in `my-project-gmbapi-468403`; that error alone does not call for new OAuth consent.
+
+Run this collector alongside GA for the existing weekly review and deeper monthly review, using a fresh private report each time. Verify the selected property and actual report date before using it. The successful manual collection does not establish scheduled-executor access to these separate credentials; apply the prerequisite and blocked-run rules below.
+
+Before collecting traffic, call `sites.list` and inspect exact `siteUrl` values and permissions. Prefer accessible `sc-domain:epfproservices.com`, then exact `https://epfproservices.com/`. The collector accepts `siteOwner`, `siteFullUser` or `siteRestrictedUser`; an explicit `--site` must match a returned eligible EPF property. Stop if no suitable property is accessible. Never guess a property or add overlapping domain and URL-prefix totals. [Google's property discovery reference](https://developers.google.com/webmaster-tools/v1/sites/list)
+
+Use `dataState: final` and Pacific dates (`America/Los_Angeles`). The collector checks the last 35 completed Pacific days, then ends the current 28-day window on the latest returned final day **with data**; the prior 28 days immediately precede it. Record both inclusive windows. Dates without data are omitted, so this endpoint is not proof of Google's processing cutoff. If no recent rows are returned, report that limitation instead of inventing a comparison. Keep these dates distinct from the GA timezone and lag convention above. [Search Analytics date and final-data rules](https://developers.google.com/webmaster-tools/v1/searchanalytics/query)
+
+The verified December 16 review used **November 18–December 15, 2026**, compared with **October 21–November 17, 2026**, all inclusive Pacific dates. Recompute future windows from returned final data; do not reuse these historical dates.
+
+Use the separate unfiltered property totals for the overall comparison. Query and page tables are diagnostic detail: API limits, collector caps and aggregation differences can prevent their sums from matching totals. Anonymized queries are omitted from query rows but can contribute to unfiltered totals. Record truncation and filters; do not treat a missing query as zero demand. Before changing a page based on its trend, verify the comparison with focused, identically filtered requests and retain any unresolved discrepancy in the private findings. [Google's reporting limits](https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data) and [query privacy explanation](https://developers.google.com/search/blog/2022/10/performance-data-deep-dive)
+
+Search Console clicks and impressions are not GA sessions. These reports do not establish Maps positions or AI brand mentions. Optional `--include-ai` requests Google's `generativeAi` scope only when supported by the live API; unsupported or unavailable results are a limitation, not zero visibility. These Google AI results are a subset of overall Search performance and must not be added to it. This optional report is not required for the core review and does not measure all assistants or brand citations. Verify current API capability before interpreting it. [Search Analytics scope reference](https://developers.google.com/webmaster-tools/v1/searchanalytics/query)
+
+Expected HTTP, connection or authorization failures in optional sitemap or AI requests retain the completed core reports and record the limitation. Required-report failures, invalid responses and unexpected code errors stop collection without saving a new report. Check the report's collection timestamp after a failed run so an older file is not mistaken for fresh data.
+
 ## Schedule and date windows
 
 **Schedule status: verified active configuration.** The existing automation `6abc7a38d2b08191a8eeb5f18ef53602` was updated to **EPF Analytics & SEO Review**, retaining its market brief requirements. It runs on **Monday at 08:00 America/Toronto**, with flexible execution timing. The next scheduled run at verification is **December 21, 2026, at 08:00 EST**. Do not create a second overlapping schedule. Run a deeper monthly review on the first scheduled run of each calendar month.
