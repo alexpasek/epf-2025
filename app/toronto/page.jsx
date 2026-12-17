@@ -2,19 +2,16 @@
 import ResponsiveImage from "@/components/ResponsiveImage";
 import Link from "next/link";
 import { CityCopy } from "@/components/LocalSEOCopy";
-export const metadata = { title: "Toronto — Popcorn Ceiling Removal Pro" };
+export const metadata = {
+  title: "Toronto Ceiling, Drywall & Painting Services",
+  description:
+    "EPF Pro Services in Toronto: popcorn ceiling removal, drywall installation and repair, wallpaper removal and interior painting. Explore services and request a quote.",
+  alternates: { canonical: "/toronto/" },
+};
 export default function City() {
   const images = Array.from({ length: 6 }, (_, i) => `/home/${i + 1}.webp`); //cities/toronto path for images for this page
-  const hidden = Array.from({ length: 120 }).map((_, i) => (
-    <span key={i} className="hidden" aria-hidden="true">
-      Toronto
-    </span>
-  ));
   return (
     <div className="container-x py-10">
-      <div className="sr-only" aria-hidden="true">
-        {hidden}
-      </div>
       <nav className="text-sm text-gray-500 mb-6">
         <Link href="/">Home</Link> / Toronto
       </nav>

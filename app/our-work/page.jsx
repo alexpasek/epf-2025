@@ -10,6 +10,13 @@ import {
   videoPagePath,
 } from "@/data/videos";
 
+export const metadata = {
+  title: "Ceiling & Drywall Projects | Our Work",
+  description:
+    "Explore EPF Pro Services ceiling and drywall projects, job photos and project updates. Review the work involved and follow links to detailed job stories.",
+  alternates: { canonical: "/our-work/" },
+};
+
 // ---- helpers ----
 function jitterAround(lat, lng, meters = 120) {
   const latOff = (meters / 111320) * (Math.random() - 0.5) * 2;

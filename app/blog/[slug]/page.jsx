@@ -3,6 +3,7 @@ import ResponsiveImage from "@/components/ResponsiveImage";
 import { socialImages } from "@/lib/responsiveImages";
 import { imageDimensions } from "@/lib/imageDimensions";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { PHONE_HREF, PHONE_NUMBER } from "@/app/config";
 import DrywallPatchShowingGuide from "@/components/blog/DrywallPatchShowingGuide";
 import PopcornCeilingCostCalculator from "@/components/blog/PopcornCeilingCostCalculator";
@@ -515,7 +516,7 @@ export async function generateMetadata({ params }) {
   const slug = resolvedParams?.slug;
   const post = await getPostBySlug(slug);
   if (!post) {
-    return { title: "Post" };
+    notFound();
   }
   const path = `/blog/${slug}/`;
   const url = SITE_URL ? `${SITE_URL}${path}` : path;
@@ -553,11 +554,7 @@ export default async function Post({ params }) {
   const slug = resolvedParams?.slug;
   const post = await getPostBySlug(slug);
   if (!post) {
-    return (
-      <div className="container-x py-10">
-        <p>Not found</p>
-      </div>
-    );
+    notFound();
   }
   const path = `/blog/${post.slug}/`;
   const baseUrl = SITE_URL || "https://epfproservices.com";
@@ -874,7 +871,7 @@ export default async function Post({ params }) {
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               {post.links.slice(0, 8).map((link, idx) => (
                 <Link
-                  key={`${link.href}-${idx}`}
+                  key={`related-guide-${idx}`}
                   href={link.href}
                   className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-amber-300"
                 >
@@ -919,7 +916,7 @@ export default async function Post({ params }) {
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {gallery.slice(0, 5).map((photo, idx) => (
                   <figure
-                    key={`${photo.src}-${idx}`}
+                    key={`gallery-photo-${idx}`}
                     className="overflow-hidden rounded-xl border border-slate-100 bg-slate-50"
                   >
                     <ResponsiveImage
@@ -1108,7 +1105,7 @@ export default async function Post({ params }) {
                   Related local pages
                 </h3>
                 {post.links.map((link, idx) => (
-                  <p key={`${link.href}-${idx}`} className="text-slate-700">
+                  <p key={`related-link-${idx}`} className="text-slate-700">
                     <Link
                       href={link.href}
                       className="text-blue-600 font-semibold hover:underline"
@@ -1150,7 +1147,7 @@ export default async function Post({ params }) {
           <div className="space-y-6">
             {afterFaqPhotos.map((photo, idx) => (
               <figure
-                key={`${photo.src}-${idx}`}
+                key={`after-faq-photo-${idx}`}
                 className="overflow-hidden rounded-3xl border bg-white shadow-xl ring-1 ring-black/5"
               >
                 <ResponsiveImage

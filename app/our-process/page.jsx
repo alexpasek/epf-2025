@@ -1,6 +1,13 @@
 import "./process.css";
 import ProcessExperience from "./ProcessExperience";
 
+export const metadata = {
+  title: "Our Popcorn Ceiling Removal Process",
+  description:
+    "See how EPF plans popcorn ceiling removal, protects your home, prepares smooth ceilings and completes the final walkthrough. Know what to expect at each stage.",
+  alternates: { canonical: "/our-process/" },
+};
+
 const steps = [
   {
     id: 1,
