@@ -44,6 +44,7 @@ export default function DrywallAdsLandingPage() {
         <div className="container-x flex items-center justify-between py-3">
           <ResponsiveImage src="/logo.png" alt="EPF Pro Services" className="h-10 w-auto" />
           <LandingActionButtons
+            service="drywall-repair"
             city={city}
             phoneHref={PHONE_HREF}
             showQuote={false}
@@ -84,6 +85,7 @@ export default function DrywallAdsLandingPage() {
             </p>
 
             <LandingActionButtons
+              service="drywall-repair"
               city={city}
               phoneHref={PHONE_HREF}
               quoteHref="#quick-quote"
@@ -246,6 +248,7 @@ export default function DrywallAdsLandingPage() {
             repair scope for your wall or ceiling.
           </p>
           <LandingActionButtons
+            service="drywall-repair"
             city={city}
             phoneHref={PHONE_HREF}
             quoteHref="#quick-quote"
@@ -263,6 +266,7 @@ export default function DrywallAdsLandingPage() {
         style={{ paddingBottom: "calc(0.5rem + env(safe-area-inset-bottom))" }}
       >
         <LandingActionButtons
+          service="drywall-repair"
           city={city}
           phoneHref={PHONE_HREF}
           quoteHref="#quick-quote"

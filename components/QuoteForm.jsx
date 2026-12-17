@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { isConfirmedLeadResponse, trackAnalyticsEvent } from "@/lib/analytics";
 
 export default function QuoteForm() {
   const router = useRouter();
@@ -22,8 +23,11 @@ export default function QuoteForm() {
       });
 
       const txt = await r.text();
+      let result;
+      try { result = JSON.parse(txt); } catch { result = null; }
 
-      if (r.ok) {
+      if (isConfirmedLeadResponse(r, result)) {
+        trackAnalyticsEvent("generate_lead", { formName: "quote", service: "general" });
         // ✅ go to the dedicated thank-you page
         router.push("/thank-you/");
         return;

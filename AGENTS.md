@@ -40,6 +40,8 @@ When the task is related to the SEO agent, agent automation, competitor research
 
 The SEO agent backend must stay separate from the public Next.js app. The public route at `app/api/seo-blog-agent/[[...path]]/route.js` is an Edge proxy only.
 
+When the user says "check analytics data", or requests analytics-based website improvements or recurring analytics reviews, follow [docs/analytics-seo-workflow.md](docs/analytics-seo-workflow.md). This workflow records the authorized review, validation and publishing scope; existing SEO agent draft approval gates remain in force.
+
 When the task is related to deployment, Cloudflare, GitHub publishing, contact forms, environment variables, or production routing, follow:
 
 - docs/deployment-cloudflare-pages-rules.md

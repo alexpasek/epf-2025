@@ -19,6 +19,16 @@ export default function PrivacyPolicyPage() {
         We do not sell your personal information.
       </p>
       <p className="mt-3 text-[#33433d]">
+        We use Google Analytics to understand website usage, successful estimate
+        requests and clicks on phone links. A phone-link click does not confirm a
+        completed call. We also use Google Ads for advertising measurement. These
+        services may use cookies and similar technologies. Our custom lead and
+        phone-click analytics events use page paths and form or service labels;
+        they do not include your name, email, phone number, project notes or uploaded
+        files. Google signals and advertising personalization are disabled in our
+        Google Analytics configuration.
+      </p>
+      <p className="mt-3 text-[#33433d]">
         If you would like to request updates, corrections, or deletion of your submitted
         information, contact us at{" "}
         <a href="mailto:info@epfproservices.com" className="font-semibold underline">
@@ -26,7 +36,7 @@ export default function PrivacyPolicyPage() {
         </a>
         .
       </p>
-      <p className="mt-3 text-sm text-[#5f706a]">Last updated: March 1, 2026.</p>
+      <p className="mt-3 text-sm text-[#5f706a]">Last updated: December 16, 2026.</p>
     </div>
   );
 }

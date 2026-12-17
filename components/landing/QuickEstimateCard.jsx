@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { isConfirmedLeadResponse, runTrackingSafely, trackAnalyticsEvent } from "@/lib/analytics";
 
 const conditions = [
   { key: "unpainted", label: "Unpainted" },
@@ -143,24 +144,27 @@ export default function QuickEstimateCard({ city, enhanced = false }) {
         }),
       });
 
-      if (!response.ok) {
-        const text = await response.text();
+      const text = await response.text();
+      let result;
+      try { result = JSON.parse(text); } catch { result = null; }
+      if (!isConfirmedLeadResponse(response, result)) {
         setStatus(text || "Failed to send. Please call us directly.");
         return;
       }
 
-      track("ads_form_submit", {
+      trackAnalyticsEvent("generate_lead", { formName: "popcorn-estimate", service: "popcorn-ceiling-removal" });
+      runTrackingSafely(() => track("ads_form_submit", {
         city,
         service: "popcorn-ceiling-removal",
         location: "landing-page",
-      });
+      }));
 
       const thankYouUrl = `/thank-you/?source=google-ads&city=${encodeURIComponent(city)}`;
       if (
         typeof window !== "undefined" &&
         typeof window.gtag_report_conversion === "function"
       ) {
-        window.gtag_report_conversion();
+        runTrackingSafely(() => window.gtag_report_conversion());
       }
       router.push(thankYouUrl);
     } catch {

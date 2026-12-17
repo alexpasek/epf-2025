@@ -18,6 +18,8 @@ import ChatWidgetDeferred from "@/components/ChatWidgetDeferred";
 import ReviewScroller from "@/components/ReviewScroller";
 import HeaderNav from "@/components/HeaderNav"; // ✅ NEW
 import Footer from "@/components/Footer";
+import AnalyticsTracking from "@/components/AnalyticsTracking";
+import { GA_MEASUREMENT_ID } from "@/lib/analytics";
 
 const SHOW_CHAT_WIDGET = process.env.NEXT_PUBLIC_SHOW_CHAT_WIDGET === "1";
 
@@ -45,7 +47,13 @@ export default function RootLayout({ children }) {
             __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'AW-17986124771');`,
+gtag('config', 'AW-17986124771');
+if (['epfproservices.com', 'www.epfproservices.com'].includes(window.location.hostname)) {
+  gtag('config', '${GA_MEASUREMENT_ID}', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+}`,
           }}
         />
         <script
@@ -103,6 +111,7 @@ gtag('config', 'AW-17986124771');`,
         <SEOJsonLd />
       </head>
       <body className="min-h-screen flex flex-col bg-gray-50 text-gray-900">
+        <AnalyticsTracking />
         {SHOW_CHAT_WIDGET ? <ChatWidgetDeferred /> : null}
         <HeaderNav /> {/* ✅ use the client header */}
         <TrustBar />

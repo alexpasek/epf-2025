@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { isConfirmedLeadResponse, runTrackingSafely, trackAnalyticsEvent } from "@/lib/analytics";
 
 const repairTypes = [
   { key: "small-holes", label: "Small holes" },
@@ -124,23 +125,26 @@ export default function DrywallEstimateCard() {
         body: JSON.stringify({ name, email, phone, details, attachments }),
       });
 
-      if (!response.ok) {
-        const text = await response.text();
+      const text = await response.text();
+      let result;
+      try { result = JSON.parse(text); } catch { result = null; }
+      if (!isConfirmedLeadResponse(response, result)) {
         setStatus(text || "Failed to send. Please call us directly.");
         return;
       }
 
-      track("ads_form_submit", {
+      trackAnalyticsEvent("generate_lead", { formName: "drywall-estimate", service: "drywall-repair" });
+      runTrackingSafely(() => track("ads_form_submit", {
         city: "GTA & Nearby Areas",
         service: "drywall-repair",
         location: "landing-page",
-      });
+      }));
 
       if (
         typeof window !== "undefined" &&
         typeof window.gtag_report_conversion === "function"
       ) {
-        window.gtag_report_conversion();
+        runTrackingSafely(() => window.gtag_report_conversion());
       }
       router.push("/thank-you/?source=google-ads&service=drywall-repair");
     } catch {

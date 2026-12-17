@@ -1,4 +1,5 @@
 "use client";
+import { runTrackingSafely } from "@/lib/analytics";
 
 function track(event, payload) {
   if (typeof window === "undefined") return;
@@ -18,6 +19,7 @@ function firePhoneConversion(href) {
 
 export default function LandingActionButtons({
   city,
+  service = "popcorn-ceiling-removal",
   phoneHref,
   phoneLabel = "Call Now",
   quoteHref = "#quick-quote",
@@ -34,11 +36,11 @@ export default function LandingActionButtons({
         <a
           href={quoteHref}
           onClick={() =>
-            track("ads_quote_click", {
+            runTrackingSafely(() => track("ads_quote_click", {
               city,
-              service: "popcorn-ceiling-removal",
+              service,
               location: "landing-page",
-            })
+            }))
           }
           className={quoteClassName}
         >
@@ -49,12 +51,12 @@ export default function LandingActionButtons({
         <a
           href={phoneHref}
           onClick={() => {
-            track("ads_phone_click", {
+            runTrackingSafely(() => track("ads_phone_click", {
               city,
-              service: "popcorn-ceiling-removal",
+              service,
               location: "landing-page",
-            });
-            firePhoneConversion(phoneHref);
+            }));
+            runTrackingSafely(() => firePhoneConversion(phoneHref));
           }}
           className={callClassName}
         >
