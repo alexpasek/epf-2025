@@ -467,6 +467,14 @@ export default function Page() {
               <strong>drywall contractors Mississauga</strong> for every repair
               need.
             </p>
+            <p className="mt-4 text-gray-600 max-w-3xl mx-auto">
+              If your renovation combines repairs with new wall sections, our{" "}
+              <Link href="/services/drywall-contractor/mississauga/" className="text-blue-700 font-semibold underline underline-offset-4">
+                Mississauga drywall contractor service
+              </Link>{" "}
+              explains how installation, taping and finishing fit together.
+              Include both the damaged areas and the planned changes when you request a quote.
+            </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">

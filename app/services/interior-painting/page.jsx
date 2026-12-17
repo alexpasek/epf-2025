@@ -3,7 +3,7 @@ import ResponsiveImage from "@/components/ResponsiveImage";
 import Link from "next/link";
 import { CONTACT } from "@/app/config";
 import { ServiceCopy } from "@/components/LocalSEOCopy";
-import { cities } from "@/data/cities";
+import { serviceCoverageCities as cities } from "@/lib/serviceCoverage";
 
 export const revalidate = 86400;
 
@@ -285,7 +285,7 @@ export default function Page() {
           Toronto (Annex, Leaside, The Beaches, High Park, North York,
           Etobicoke, Scarborough), Mississauga (Port Credit, Clarkson, Erin
           Mills), Oakville, Burlington, Milton, Hamilton, Stoney Creek,
-          Ancaster, Grimsby, Vaughan, Richmond Hill.
+          Ancaster, Dundas, Grimsby, St. Catharines, Vaughan, Richmond Hill.
         </p>
       </section>
 

@@ -81,6 +81,18 @@ For enquiries, use verified successful `generate_lead` event counts until that e
 
 ## Changes covered by this workflow
 
+### Impression review and the improvement backlog
+
+The owner's December 16 follow-up asks for focused additions with natural contractor language and good usability. Preserve existing layouts and established page purposes. Avoid broad rewrites, repeated city lists, or inserting every keyword variant. Maintain accurate coverage across all ten principal cities and Dundas, using `lib/serviceCoverage.js` for links to existing service pages; the neighbourhood dataset is not a complete service-area list and must not be expanded merely to generate routes.
+
+Review every available query/page row from the fresh report, not only the first rows sorted by clicks. Add a separate Canada-filtered query comparison for local decisions, paginate when needed and record any limits. Classify informational versus service intent, target city, relevant service, sample size, position and current destination. Anonymized and internally omitted queries remain unavailable; never claim to identify every impression. Redacted page URLs may collide after query parameters are removed: do not merge those displayed rows or select one as the full page total. Use exact-page requests to validate actionable candidates.
+
+Use `~/.local/share/epf-google-search-console/reports/seo-opportunity-backlog.md` as the private working list. Keep stable item IDs, priority, status, target page, natural keyword/topic, source dates and filters, verified observation, proposed addition, existing-content overlap, publication date and the next evaluation. Link the supporting private reports. Refresh the list each weekly review and revisit coverage/content gaps during the monthly review. Do not publish business metrics or raw query exports in this repository.
+
+Prioritize verified technical/navigation gaps first. For high-impression, low-CTR rows, distinguish page/intent/position problems from a plausible snippet issue. Compare matched queries, country and device, and inspect the live page and current results before changing it. Any sample or CTR thresholds are triage choices, not universal benchmarks or promised extra clicks. Monitor small samples and previous changes rather than forcing work. Measure relevant enquiries as well as clicks.
+
+Before proposing a new blog, search the actual local and generated post registry for overlapping topics. Prefer a useful addition to an existing guide when it answers the same question. A new article needs a distinct homeowner purpose, credible demand, a supported service page, original substance and the normal blog requirements. Record a candidate as conditional when evidence or genuine job details are missing; do not create a duplicate to fill a schedule. No new content is owed merely because impressions are high.
+
 Routine, evidence-supported improvements may include correcting inaccurate metadata, improving existing explanations and FAQs, useful internal links, accessible calls to action, broken links, and verified technical or usability defects. Preserve established page purposes and URLs. Reuse the site's components and patterns.
 
 Changes to prices, business claims, service regions or URL routing require a specific owner request. Do not create new offices, reviews, certifications, guarantees or project facts. Do not change advertising spend, Google account settings or Business Profiles under this website authorization.

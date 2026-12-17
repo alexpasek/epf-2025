@@ -13,7 +13,7 @@ export default function SEOJsonLd() {
     "image": `${baseUrl}/android-chrome-512x512.png`,
     "address": CONTACT.address || undefined,
     "description":
-      "Drywall installation, drywall repair, wallpaper removal, popcorn ceiling removal, and interior painting across the GTA."
+      "EPF Pro Services provides popcorn ceiling removal, smooth ceiling refinishing, drywall installation and repair, Level 4 and Level 5 finishing, wallpaper removal, interior painting and baseboard installation across its GTA, Hamilton, Grimsby and St. Catharines service areas."
   };
   return (
     <script

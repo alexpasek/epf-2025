@@ -3,7 +3,7 @@ import ResponsiveImage from "@/components/ResponsiveImage";
 import { socialImages } from "@/lib/responsiveImages";
 import Link from "next/link";
 import { CONTACT, SITE_URL } from "@/app/config";
-import { cities } from "@/data/cities";
+import { serviceCoverageCities as cities } from "@/lib/serviceCoverage";
 import QuoteForm from "@/components/QuoteForm";
 
 export const revalidate = 86400;
@@ -543,9 +543,9 @@ export default function Page() {
             <p className="text-xs uppercase tracking-[0.4em] text-blue-600 font-semibold">
               GTA Drywall Installation Contractors
             </p>
-            <h1 className="mt-4 text-4xl md:text-5xl font-bold leading-tight">
+            <h2 className="mt-4 text-4xl md:text-5xl font-bold leading-tight">
               Drywall hanging, taping, and finishing for basements, additions, and buildouts
-            </h1>
+            </h2>
             <p className="mt-4 text-lg text-gray-700">
               We are the <strong>drywall installation contractor</strong>{" "}
               homeowners, builders, and facility managers call for{" "}

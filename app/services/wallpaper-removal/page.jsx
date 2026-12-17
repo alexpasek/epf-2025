@@ -2,7 +2,7 @@
 import ResponsiveImage from "@/components/ResponsiveImage";
 // app/services/wallpaper-removal/page.jsx
 import Link from "next/link";
-import { CONTACT, SITE_URL } from "@/app/config";
+import { CONTACT, SITE_URL, SERVICE_AREAS } from "@/app/config";
 import { cities } from "@/data/cities";
 import { ServiceCopy } from "@/components/LocalSEOCopy";
 
@@ -265,6 +265,12 @@ export default function Page() {
           ))}{" "}
           and more.
         </p>
+        <p className="mt-3 max-w-3xl text-gray-700">
+          Our main service cities are {SERVICE_AREAS.join(", ")}. For homes in
+          Dundas, tell us your location when requesting a Hamilton-area quote.
+          Include a photo of the wallpaper, any loose seams and the room as a whole
+          so we can plan removal and wall preparation together.
+        </p>
         <div className="mt-4">
           <Link href="/service-areas" className="btn-cta">
             Browse all service areas →
@@ -310,7 +316,7 @@ export default function Page() {
                 "@type": "LocalBusiness",
                 name: "EPF Pro Services",
               },
-              areaServed: "Greater Toronto Area, Canada",
+              areaServed: SERVICE_AREAS,
               url: PAGE_URL,
               hasOfferCatalog: {
                 "@type": "OfferCatalog",

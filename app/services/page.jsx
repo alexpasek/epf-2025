@@ -5,6 +5,7 @@ import { socialImages } from "@/lib/responsiveImages";
 // app/services/page.jsx
 import Link from "next/link";
 import { PHONE_HREF, PHONE_NUMBER, SITE_URL } from "@/app/config";
+import { serviceCoverageCities, serviceCityHref } from "@/lib/serviceCoverage";
 
 export const revalidate = 86400;
 
@@ -131,95 +132,23 @@ const services = [
   },
 ];
 
-const popcornCities = [
-  {
-    href: "/popcorn-ceiling-removal/mississauga/",
-    label: "Popcorn ceiling removal Mississauga",
-    city: "Mississauga",
-  },
-  {
-    href: "/toronto/",
-    label: "Popcorn ceiling removal Toronto",
-    city: "Toronto",
-  },
-  {
-    href: "/popcorn-ceiling-removal/oakville/",
-    label: "Popcorn ceiling removal Oakville",
-    city: "Oakville",
-  },
-  {
-    href: "/popcorn-ceiling-removal/burlington/",
-    label: "Popcorn ceiling removal Burlington",
-    city: "Burlington",
-  },
-  {
-    href: "/popcorn-ceiling-removal/hamilton/",
-    label: "Popcorn ceiling removal Hamilton",
-    city: "Hamilton",
-  },
-  {
-    href: "/popcorn-ceiling-removal/milton/",
-    label: "Popcorn ceiling removal Milton",
-    city: "Milton",
-  },
-  {
-    href: "/popcorn-ceiling-removal/etobicoke/",
-    label: "Popcorn ceiling removal Etobicoke",
-    city: "Etobicoke",
-  },
-  {
-    href: "/grimsby/",
-    label: "Popcorn ceiling removal Grimsby",
-    city: "Grimsby",
-  },
-  {
-    href: "/st-catharines/",
-    label: "Popcorn ceiling removal St. Catharines",
-    city: "St. Catharines",
-  },
-];
+const popcornCities = serviceCoverageCities.map(({ name, slug }) => ({
+  href: serviceCityHref("popcorn", slug),
+  label: `Popcorn ceiling removal ${name}`,
+  city: name,
+}));
 
-const drywallInstallCities = [
-  {
-    href: "/services/drywall-installation/mississauga/",
-    label: "Drywall installation Mississauga",
-  },
-  {
-    href: "/services/drywall-installation/burlington/",
-    label: "Drywall installation Burlington",
-  },
-  {
-    href: "/services/drywall-installation/hamilton/",
-    label: "Drywall installation Hamilton",
-  },
-];
+const drywallInstallCities = serviceCoverageCities
+  .filter(({ slug }) => serviceCityHref("installation", slug) !== "/services/drywall-installation/")
+  .map(({ name, slug }) => ({
+    href: serviceCityHref("installation", slug), label: `Drywall installation ${name}`,
+  }));
 
-const drywallRepairCities = [
-  {
-    href: "/services/drywall-repair/mississauga/",
-    label: "Drywall repair Mississauga",
-  },
-  {
-    href: "/services/drywall-repair/oakville/",
-    label: "Drywall repair Oakville",
-  },
-  {
-    href: "/services/drywall-repair/burlington/",
-    label: "Drywall repair Burlington",
-  },
-  {
-    href: "/services/drywall-repair/hamilton/",
-    label: "Drywall repair Hamilton",
-  },
-  {
-    href: "/services/drywall-repair/milton/",
-    label: "Drywall repair Milton",
-  },
-  {
-    href: "/services/drywall-repair/grimsby/",
-    label: "Drywall repair Grimsby",
-  },
-];
+const drywallRepairCities = serviceCoverageCities
+  .filter(({ slug }) => serviceCityHref("repair", slug) !== "/services/drywall-repair/")
+  .map(({ name, slug }) => ({
+    href: serviceCityHref("repair", slug), label: `Drywall repair ${name}`,
+  }));
 
 const paintingCities = [
   {
