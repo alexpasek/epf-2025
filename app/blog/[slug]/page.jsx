@@ -136,6 +136,7 @@ const CITY_LABELS = {
   ancaster: "Ancaster",
   milton: "Milton",
   etobicoke: "Etobicoke",
+  "north-york": "North York",
   grimsby: "Grimsby",
   "st-catharines": "St. Catharines",
 };
