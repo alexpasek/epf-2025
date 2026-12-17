@@ -287,26 +287,6 @@ const getPostContext = (post) => {
   const serviceType = post.serviceType || articleSection;
   const about = post.about || serviceType;
 
-  const keywordPanelTitle = isDrywall
-    ? "Drywall terms this page covers"
-    : isBaseboard
-      ? "Baseboard installation terms this page covers"
-    : isWallpaper
-      ? "Wallpaper removal terms this page covers"
-    : isPainting
-      ? "Interior painting terms this page covers"
-      : "Popcorn ceiling terms this page covers";
-
-  const keywordPanelDescription = isDrywall
-    ? "Useful terms to compare scopes, finish levels, and scheduling before you book."
-    : isBaseboard
-      ? "Useful terms to compare materials, linear footage, finishing, and quote scope before you book."
-    : isWallpaper
-      ? "Useful terms to compare prep, removal, skim coating, and repaint scope."
-    : isPainting
-      ? "Useful terms to compare prep, primer, trim, ceilings, sheen, and quote scope before you book."
-      : "Useful terms to compare removal, skim coating, and finish scope before you book.";
-
   let quoteLocationLine;
   if (isDrywall && cityName && isProject) {
     quoteLocationLine = `Share photos, room sizes, and a short note about your ${cityName} drywall scope. We reply the same day with availability and a cleaner written scope.`;
@@ -377,8 +357,6 @@ const getPostContext = (post) => {
     serviceType,
     about,
     fallbackGallery,
-    keywordPanelTitle,
-    keywordPanelDescription,
     quoteEyebrow,
     quoteHeading,
     quoteBullets,
@@ -536,7 +514,7 @@ export async function generateMetadata({ params }) {
       type: "article",
       locale: "en_CA",
       publishedTime: post.date,
-      modifiedTime: post.date,
+      modifiedTime: post.dateModified || post.date,
       authors: [post.author || "EPF Pro Services"],
       images: socialImages(imageUrl ? [{ url: imageUrl, ...imageDimensions(imageUrl), alt: post.imageAlt || post.photos?.[0]?.alt || post.title }] : undefined),
     },
@@ -593,10 +571,10 @@ export default async function Post({ params }) {
     headline: pageTitle,
     description,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.dateModified || post.date,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     image: imageUrl ? [imageUrl] : undefined,
-    author: post.author
+    author: post.author && post.author !== "EPF Pro Services"
       ? { "@type": "Person", name: post.author }
       : { "@type": "Organization", name: "EPF Pro Services" },
     publisher: {
@@ -676,19 +654,7 @@ export default async function Post({ params }) {
           description,
       }
     : null;
-  const isBurlingtonCostGuide =
-    post.slug === "popcorn-ceiling-removal-cost-burlington-2026-price-guide";
   const showCostCalculator = post.slug === "popcorn-ceiling-removal-cost";
-  const keywordPanelTitle = isBurlingtonCostGuide
-    ? "Common Burlington terms homeowners use"
-    : showCostCalculator
-      ? "GTA popcorn ceiling cost terms homeowners search"
-      : context.keywordPanelTitle;
-  const keywordPanelDescription = isBurlingtonCostGuide
-    ? "Skim these before you call so your quote scope, neighborhood access, and timeline stay clear."
-    : showCostCalculator
-      ? "These are the local authority phrases this guide covers across Toronto, Mississauga, Oakville, Burlington, Hamilton, Milton, and North York."
-      : context.keywordPanelDescription;
   const quoteLocationLine = showCostCalculator
     ? "Share photos, ceiling heights, and the cities you need priced. We reply the same day with GTA availability and a tighter written scope."
     : context.quoteLocationLine;
@@ -701,7 +667,8 @@ export default async function Post({ params }) {
   const tocItems = buildTocItems(post.content || []);
   const authorName = post.author || "EPF Pro Services";
   const reviewerName = post.reviewedBy || "EPF Pro Services";
-  const updatedDate = formatPostDate(post.date) || post.date;
+  const modifiedDate = post.dateModified || post.date;
+  const updatedDate = formatPostDate(modifiedDate) || modifiedDate;
   const relatedLinkContext = `${context.articleSection || ""} ${context.serviceType || ""}`.toLowerCase();
   const isDrywallRelatedPost = relatedLinkContext.includes("drywall");
   const isPaintingRelatedPost = relatedLinkContext.includes("painting");
@@ -751,7 +718,7 @@ export default async function Post({ params }) {
                 {pageTitle}
               </h1>
               <p className="mt-4 text-sm font-semibold uppercase tracking-[0.18em] text-amber-300">
-                Updated {formatPostDate(post.date) || post.date}
+                Updated {updatedDate}
               </p>
               {post.excerpt ? (
                 <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-200">
@@ -1201,25 +1168,6 @@ export default async function Post({ params }) {
                 </figure>
               ))}
             </div>
-          </div>
-        </section>
-      )}
-
-      {post.keywords?.length > 0 && (
-        <section className="container-x px-4">
-          <div className="rounded-3xl border bg-white p-6 shadow-xl ring-1 ring-black/5">
-            <h2 className="text-2xl font-semibold">{keywordPanelTitle}</h2>
-            <p className="text-sm text-slate-500">{keywordPanelDescription}</p>
-            <ul className="mt-4 flex flex-wrap gap-2 text-sm text-slate-700">
-              {post.keywords.map((k, idx) => (
-                <li
-                  key={`${k}-${idx}`}
-                  className="rounded-full border border-slate-200 px-4 py-2"
-                >
-                  {k}
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
       )}

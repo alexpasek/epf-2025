@@ -31,7 +31,7 @@ function formatDate(date) {
   return Number.isNaN(parsed.getTime()) ? null : new Intl.DateTimeFormat('en-CA', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(parsed);
 }
 export default async function Blog() {
-  const posts = (await getPosts()).map(post => ({ slug: post.slug, title: post.title, excerpt: post.excerpt || '', date: post.date || null, formattedDate: formatDate(post.date), image: imageFor(post.image), cardImageMode: post.cardImageMode || 'cover', topic: topicFor(post) }));
+  const posts = (await getPosts()).map(post => ({ slug: post.slug, title: post.title, excerpt: post.excerpt || '', keywords: Array.isArray(post.keywords) ? post.keywords.filter(keyword => typeof keyword === 'string') : [], date: post.date || null, formattedDate: formatDate(post.date), image: imageFor(post.image), cardImageMode: post.cardImageMode || 'cover', topic: topicFor(post) }));
   const collection = { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': 'https://epfproservices.com/blog/#webpage', url: 'https://epfproservices.com/blog/', name: 'Home renovation guides', description: metadata.description, mainEntity: { '@type': 'ItemList', itemListElement: posts.map((post, index) => ({ '@type': 'ListItem', position: index + 1, name: post.title, url: `https://epfproservices.com/blog/${post.slug}/` })) } };
   return <div className="epf-guides">
     <div className="guide-shell">
@@ -42,7 +42,7 @@ export default async function Blog() {
         <h2 id="local-service-heading" className="text-2xl font-semibold">Ceiling removal and drywall repair questions by city</h2>
         <LocalServiceQuestions />
       </section>
-      <section className="guide-coverage"><div><p className="guide-eyebrow">Local advice. Local help.</p><h2>Find EPF in your area.</h2><p>Serving Toronto, Mississauga, Oakville, Burlington, Milton and surrounding communities. Don’t see your area? Contact us directly to confirm availability.</p></div><div><Link href="/service-areas/">Explore our service areas ↗</Link><Link href="/contact/">Contact EPF Pro Services ↗</Link></div></section>
+      <section className="guide-coverage"><div><p className="guide-eyebrow">Local advice. Local help.</p><h2>Find EPF in your area.</h2><p>Serving Toronto, Mississauga, Oakville, Burlington, Hamilton, Milton, Etobicoke, North York, Grimsby and St. Catharines. Contact us to discuss your project and confirm availability in nearby communities.</p></div><div><Link href="/popcorn-ceiling-removal/">Explore ceiling removal service areas ↗</Link><Link href="/contact/">Contact EPF Pro Services ↗</Link></div></section>
     </div>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collection).replace(/</g, '\\u003c') }} />
   </div>;

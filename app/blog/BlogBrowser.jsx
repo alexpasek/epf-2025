@@ -9,7 +9,7 @@ export default function BlogBrowser({ posts }) {
   const topics = ['All guides', ...new Set(posts.map(post => post.topic))];
   const results = useMemo(() => posts.filter(post =>
     (topic === 'All guides' || post.topic === topic) &&
-    query.trim().toLowerCase().split(/\s+/).every(term => `${post.title} ${post.excerpt}`.toLowerCase().includes(term))
+    query.trim().toLowerCase().split(/\s+/).every(term => `${post.title} ${post.excerpt} ${(post.keywords || []).join(' ')}`.toLowerCase().includes(term))
   ), [posts, topic, query]);
   const reset = () => { setQuery(''); setTopic('All guides'); };
   return <section id="browse-guides" aria-labelledby="guide-browser-heading">
