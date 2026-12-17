@@ -657,7 +657,7 @@ export default async function Post({ params }) {
   const showCostCalculator = post.slug === "popcorn-ceiling-removal-cost";
   const quoteLocationLine = showCostCalculator
     ? "Share photos, ceiling heights, and the cities you need priced. We reply the same day with GTA availability and a tighter written scope."
-    : context.quoteLocationLine;
+    : post.quoteLocationLine || context.quoteLocationLine;
   const isFieldGuideLayout = post.fieldGuideLayout === true;
   const quickAnswer =
     post.quickAnswer ||
