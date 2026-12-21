@@ -37,3 +37,13 @@ Read the current GA property/stream settings with the existing read-only local c
 ## Follow-up
 
 See `docs/analytics-tracking-guide.md` for event meanings, reports, UTM examples and limitations. Check processed events after Google finishes processing, then compare complete periods in the existing weekly review. Tracking itself does not establish ranking improvement. Saved explorations, external UTM placement, completed-call tracking and CRM outcomes are distinct follow-up work.
+
+## Production verification
+
+Published website implementation in commit `7a3c3b948e8b5c894b572359e4ee6270e6b7705e` through GitHub `main`. The **Cloudflare Pages** check succeeded for deployment `8ba29d0b-1ae1-4a91-b8ce-d5c37d1426f6` in project `epf-2025`. The separate Workers Builds check failed; production routing was not changed.
+
+Both apex and www returned HTTP 200 with `x-matched-path` / `x-next-cache-tags` and no `x-opennext`. The homepage, `/quote/`, `/privacy-policy/`, `/services/drywall-installation/hamilton/` and `/our-work/` returned HTTP 200. Retrieved production JavaScript contained the new event handlers, the quote page contained `data-analytics-form="quote"`, and the updated privacy description and `enablejsapi=1` embeds were present.
+
+Live Analytics Realtime returned existing page/session/enquiry events, confirming the property receives data. Browser validation was interrupted by changing/unavailable browser windows. A later Realtime check did not show the newly added interaction names, so their end-to-end receipt is **not yet verified**. Do not mistake published JavaScript or passing mocked tests for proof of receipt. Complete the link click, form-view/start/error, scroll and video checks in a stable browser, then verify their parameters in DebugView/processed reporting. No real test enquiry or ad conversion was submitted. Any test visit that loaded used the `analytics_validation` / `internal_test` campaign labels and should be excluded from business comparisons.
+
+Search Console linking remains pending the owner's confirmation. No saved Explorations were created; the guide supplies the report/funnel configuration. No assertion of ranking, lead-volume or revenue improvement is made.
