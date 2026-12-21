@@ -77,6 +77,7 @@ export default function DrywallEstimateCard() {
 
   async function onSubmit(e) {
     e.preventDefault();
+    trackAnalyticsEvent("quote_form_attempt", { formName: "drywall-estimate", service: "drywall-repair" });
     setStatus("");
     setSending(true);
 
@@ -90,6 +91,7 @@ export default function DrywallEstimateCard() {
       .filter((file) => file && file.name && file.size);
     const oversizedPhoto = photoFiles.find((file) => file.size > 4 * 1024 * 1024);
     if (oversizedPhoto) {
+      trackAnalyticsEvent("quote_form_error", { formName: "drywall-estimate", service: "drywall-repair", errorType: "file_size" });
       setStatus("Please keep each photo under 4 MB, or text larger photos to us.");
       setSending(false);
       return;
@@ -129,6 +131,7 @@ export default function DrywallEstimateCard() {
       let result;
       try { result = JSON.parse(text); } catch { result = null; }
       if (!isConfirmedLeadResponse(response, result)) {
+        trackAnalyticsEvent("quote_form_error", { formName: "drywall-estimate", service: "drywall-repair", errorType: "server" });
         setStatus(text || "Failed to send. Please call us directly.");
         return;
       }
@@ -148,6 +151,7 @@ export default function DrywallEstimateCard() {
       }
       router.push("/thank-you/?source=google-ads&service=drywall-repair");
     } catch {
+      trackAnalyticsEvent("quote_form_error", { formName: "drywall-estimate", service: "drywall-repair", errorType: "network" });
       setStatus("Network issue. Please call us now and we can quote by phone.");
     } finally {
       setSending(false);
@@ -166,7 +170,7 @@ export default function DrywallEstimateCard() {
         Free, fast, and email optional
       </p>
 
-      <form onSubmit={onSubmit} className="mt-4 grid gap-3 md:grid-cols-2">
+      <form data-analytics-form="drywall-estimate" onSubmit={onSubmit} className="mt-4 grid gap-3 md:grid-cols-2">
         <fieldset
           className="md:col-span-2 grid grid-cols-2 gap-2"
           aria-label="Repair type"

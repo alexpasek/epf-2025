@@ -96,6 +96,7 @@ export default function QuickEstimateCard({ city, enhanced = false }) {
 
   async function onSubmit(e) {
     e.preventDefault();
+    trackAnalyticsEvent("quote_form_attempt", { formName: "popcorn-estimate", service: "popcorn-ceiling-removal" });
     setStatus("");
     setSending(true);
 
@@ -148,6 +149,7 @@ export default function QuickEstimateCard({ city, enhanced = false }) {
       let result;
       try { result = JSON.parse(text); } catch { result = null; }
       if (!isConfirmedLeadResponse(response, result)) {
+        trackAnalyticsEvent("quote_form_error", { formName: "popcorn-estimate", service: "popcorn-ceiling-removal", errorType: "server" });
         setStatus(text || "Failed to send. Please call us directly.");
         return;
       }
@@ -168,6 +170,7 @@ export default function QuickEstimateCard({ city, enhanced = false }) {
       }
       router.push(thankYouUrl);
     } catch {
+      trackAnalyticsEvent("quote_form_error", { formName: "popcorn-estimate", service: "popcorn-ceiling-removal", errorType: "network" });
       setStatus("Network issue. Please call us now and we can quote by phone.");
     } finally {
       setSending(false);
@@ -194,7 +197,7 @@ export default function QuickEstimateCard({ city, enhanced = false }) {
           : "Request Your Fast & Free Estimate"}
       </p>
 
-      <form onSubmit={onSubmit} className="mt-4 grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-3">
+      <form data-analytics-form="popcorn-estimate" onSubmit={onSubmit} className="mt-4 grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-3">
         <fieldset
           className="md:col-span-2 grid grid-cols-3 overflow-hidden rounded-full border border-[#c4ccc6] bg-[#ebefec]"
           aria-label="Ceiling condition"

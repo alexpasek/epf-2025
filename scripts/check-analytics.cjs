@@ -23,12 +23,17 @@ function harness({ status = 200, body = '{"ok":true}', trackingThrows = false, n
   const effects = [];
   const refs = [];
   const listeners = new Set();
+  const handlers = {};
+  let observe;
+  const visibleForms = [];
   let refIndex = 0;
   let pathname = "/contact/";
   let adsConversions = 0;
   const window = {
     location: { href: `https://${hostname}/contact/?email=PRIVATE_EMAIL#PRIVATE_FRAGMENT`, hostname },
     dataLayer: [],
+    addEventListener(type, listener) { listeners.add(listener); handlers[type] = listener; },
+    removeEventListener(type, listener) { listeners.delete(listener); },
     gtag(...args) { if (trackingThrows) throw new Error("Blocked analytics"); events.push(args); },
     gtag_report_conversion() { adsConversions++; if (trackingThrows) throw new Error("Blocked Ads"); },
     gtag_report_call_conversion() { if (trackingThrows) throw new Error("Blocked Ads"); },
@@ -45,9 +50,16 @@ function harness({ status = 200, body = '{"ok":true}', trackingThrows = false, n
     const module = { exports: {} };
     const context = {
       module, exports: module.exports, window, URL, console,
+      IntersectionObserver: class {
+        constructor(callback) { observe = callback; }
+        observe(form) { visibleForms.push(form); }
+        disconnect() { visibleForms.length = 0; }
+      },
       document: {
-        addEventListener(type, listener) { assert.equal(type, "click"); listeners.add(listener); },
-        removeEventListener(type, listener) { assert.equal(type, "click"); listeners.delete(listener); },
+        documentElement: { scrollHeight: 2000 },
+        querySelectorAll() { return []; },
+        addEventListener(type, listener) { listeners.add(listener); handlers[type] = listener; },
+        removeEventListener(type, listener) { listeners.delete(listener); },
       },
       FormData: class {
         get(key) { return privateFields[key] || ""; }
@@ -77,7 +89,8 @@ function harness({ status = 200, body = '{"ok":true}', trackingThrows = false, n
     return module.exports;
   }
   return {
-    load, events, navigations, requests, states, window, listeners,
+    load, events, navigations, requests, states, window, listeners, handlers,
+    observe(entries) { observe(entries); },
     get adsConversions() { return adsConversions; },
     renderTracking(nextPath) {
       pathname = nextPath;
@@ -111,7 +124,7 @@ function assertSafePayload(event) {
   assert.ok(!JSON.stringify(parameters).includes("PRIVATE_"));
   assert.ok(!parameters.page_location.includes("?"));
   assert.ok(!parameters.page_location.includes("#"));
-  assert.ok(Object.keys(parameters).every(key => ["send_to", "page_location", "page_path", "page_referrer", "transport_type", "form_name", "service"].includes(key)));
+  assert.ok(Object.keys(parameters).every(key => ["send_to", "page_location", "page_path", "page_referrer", "transport_type", "form_name", "service", "placement", "link_type", "link_url", "control_type", "error_type", "percent_scrolled"].includes(key)));
 }
 
 async function main() {
@@ -133,6 +146,13 @@ async function main() {
       assert.equal(gaEvents(test, "generate_lead").length, measurable ? 1 : 0, `${filename}: lead count`);
       assert.equal(test.navigations.length, success ? 1 : 0, `${filename}: navigation`);
       assert.equal(test.requests.length, 1);
+      const trackingEnabled = !options.trackingThrows && options.hostname !== "localhost";
+      assert.equal(gaEvents(test, "quote_form_attempt").length, trackingEnabled ? 1 : 0);
+      assert.equal(gaEvents(test, "quote_form_error").length, trackingEnabled && !success ? 1 : 0);
+      if (trackingEnabled && !success) {
+        assert.equal(gaEvents(test, "quote_form_error")[0][2].error_type, options.networkFails ? "network" : "server");
+        assertSafePayload(gaEvents(test, "quote_form_error")[0]);
+      }
       if (measurable) {
         const event = gaEvents(test, "generate_lead")[0];
         assertSafePayload(event);
@@ -147,7 +167,7 @@ async function main() {
   const analytics = test.load("lib/analytics.js");
   const cleanup = test.renderTracking("/contact/");
   assert.equal(gaEvents(test, "page_view").length, 0, "No manual initial page view");
-  assert.equal(test.listeners.size, 1);
+  assert.equal(test.listeners.size, 7);
   cleanup.forEach(fn => fn());
   assert.equal(test.listeners.size, 0, "Remove click listener on unmount");
   test.renderTracking("/contact/").forEach(fn => fn());
@@ -169,6 +189,72 @@ async function main() {
   assert.equal(gaEvents(test, "click_to_call").length, 1, "Ignore cancelled, non-primary and non-phone clicks");
   test.window.gtag = () => { throw new Error("Blocked"); };
   assert.doesNotThrow(() => analytics.trackPhoneLinkClick(click));
+
+  test.window.gtag = (...args) => test.events.push(args);
+  const element = (href, region = "main") => ({
+    type: "button", disabled: false,
+    closest: selector => selector === region ? {} : null,
+    getAttribute: name => name === "href" ? href : null,
+    hasAttribute: () => false,
+  });
+  for (const [href, eventName, destination, linkType] of [
+    ["/quote/?email=PRIVATE_EMAIL#PRIVATE_FRAGMENT", "site_link_click", "https://epfproservices.com/quote/", "internal"],
+    ["https://example.org/private?email=PRIVATE_EMAIL", "site_link_click", "https://example.org", "external"],
+    ["tel:PRIVATE_PHONE", "click_to_call", "tel:", "phone"],
+    ["mailto:PRIVATE_EMAIL@example.test?body=PRIVATE_NOTES", "click_to_email", "mailto:", "email"],
+    ["sms:PRIVATE_PHONE", "click_to_sms", "sms:", "sms"],
+    ["/guide.pdf?token=PRIVATE_TOKEN", "site_link_click", "https://epfproservices.com/guide.pdf", "download"],
+  ]) {
+    const before = gaEvents(test, eventName).length;
+    analytics.trackSiteClick({ button: 0, target: { closest: () => element(href) } });
+    const recorded = gaEvents(test, eventName);
+    assert.equal(recorded.length, before + 1);
+    assert.equal(recorded.at(-1)[2].link_url, destination);
+    assert.equal(recorded.at(-1)[2].link_type, linkType);
+    assertSafePayload(recorded.at(-1));
+  }
+  const beforeLinks = test.events.length;
+  analytics.trackSiteClick({ button: 2, target: { closest: () => element("/quote/") } });
+  analytics.trackSiteClick({ button: 0, target: { closest: () => element("javascript:alert(1)") } });
+  assert.equal(test.events.length, beforeLinks);
+  analytics.trackSiteClick({ button: 0, target: { closest: () => element(null) } });
+  assert.equal(gaEvents(test, "site_button_click").at(-1)[2].control_type, "button");
+  analytics.trackAnalyticsEvent("quote_form_error", { errorType: "PRIVATE_ERROR", percent: 13 });
+  assertSafePayload(gaEvents(test, "quote_form_error").at(-1));
+  assert.equal(gaEvents(test, "quote_form_error").at(-1)[2].error_type, undefined);
+
+  const interaction = harness();
+  const interactionCleanup = interaction.renderTracking("/quote/");
+  const form = { dataset: { analyticsForm: "quote" }, querySelector: () => input };
+  const input = { closest: () => form };
+  interaction.observe([{ target: form, isIntersecting: false }]);
+  assert.equal(gaEvents(interaction, "quote_form_view").length, 0);
+  interaction.observe([{ target: form, isIntersecting: true }]);
+  interaction.observe([{ target: form, isIntersecting: true }]);
+  assert.equal(gaEvents(interaction, "quote_form_view").length, 1);
+  interaction.handlers.focusin({ target: input });
+  interaction.handlers.change({ target: input });
+  assert.equal(gaEvents(interaction, "quote_form_start").length, 1);
+  interaction.handlers.invalid({ target: input });
+  assert.equal(gaEvents(interaction, "quote_form_error").at(-1)[2].error_type, "validation");
+  interaction.window.innerHeight = 1000;
+  interaction.window.scrollY = 750;
+  interaction.handlers.scroll(); interaction.handlers.scroll();
+  assert.equal(gaEvents(interaction, "content_scroll").length, 3);
+  interaction.window.scrollY = 950;
+  interaction.handlers.scroll();
+  assert.equal(gaEvents(interaction, "content_scroll").length, 4);
+  interaction.handlers.toggle({ target: { tagName: "DETAILS", open: true } });
+  interaction.handlers.toggle({ target: { tagName: "DETAILS", open: false } });
+  assert.equal(gaEvents(interaction, "faq_open").length, 1);
+  const video = { tagName: "VIDEO", currentSrc: "https://epfproservices.com/video.mp4?token=PRIVATE_TOKEN" };
+  interaction.handlers.play({ target: video }); interaction.handlers.play({ target: video });
+  interaction.handlers.ended({ target: video });
+  assert.equal(gaEvents(interaction, "site_video_start").length, 1);
+  assert.equal(gaEvents(interaction, "site_video_complete").length, 1);
+  interaction.events.filter(event => event[0] === "event").forEach(assertSafePayload);
+  interactionCleanup.forEach(fn => fn());
+  assert.equal(interaction.listeners.size, 0);
 
   const buttons = harness();
   const buttonTree = buttons.load("components/landing/LandingActionButtons.jsx").default({ service: "drywall-repair", city: "GTA & Nearby Areas", phoneHref: "tel:+16479236784" });
@@ -208,7 +294,7 @@ async function main() {
   for (const filename of ["app/layout.jsx", "app/privacy-policy/page.jsx", "components/landing/DrywallAdsLandingPage.jsx"]) {
     transformSync(fs.readFileSync(path.join(root, filename), "utf8"), { filename, jsc: { parser: { syntax: "ecmascript", jsx: true } } });
   }
-  console.log(`Analytics checks passed: ${formCases} form cases; navigation, phone clicks, labels, payload privacy and JSX compilation. No network requests or live events sent.`);
+  console.log(`Analytics checks passed: ${formCases} form cases; navigation, link destinations, form progress/errors, scroll milestones, FAQ/video events, listener cleanup, payload privacy and JSX compilation. No network requests or live events sent.`);
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });

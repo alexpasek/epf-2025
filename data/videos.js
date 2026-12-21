@@ -33,7 +33,7 @@ export const videoLibrary = [
 ];
 
 export const videoPagePath = (video) => `/videos/${video.slug}/`;
-export const videoEmbedUrl = (video) => `https://www.youtube.com/embed/${video.youtubeId}`;
+export const videoEmbedUrl = (video) => `https://www.youtube.com/embed/${video.youtubeId}?enablejsapi=1`;
 export const videoWatchUrl = (video) => `https://www.youtube.com/watch?v=${video.youtubeId}`;
 export const videoThumbnailUrl = (video) =>
   `https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`;

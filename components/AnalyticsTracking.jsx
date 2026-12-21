@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { trackPageNavigation, trackPhoneLinkClick } from "@/lib/analytics";
+import { trackPageNavigation, trackSiteClick, observePageInteractions } from "@/lib/analytics";
 
 export default function AnalyticsTracking() {
   const pathname = usePathname();
@@ -14,8 +14,13 @@ export default function AnalyticsTracking() {
     previousPath.current = pathname;
   }, [pathname]);
   useEffect(() => {
-    document.addEventListener("click", trackPhoneLinkClick);
-    return () => document.removeEventListener("click", trackPhoneLinkClick);
+    document.addEventListener("click", trackSiteClick, true);
+    document.addEventListener("auxclick", trackSiteClick, true);
+    return () => {
+      document.removeEventListener("click", trackSiteClick, true);
+      document.removeEventListener("auxclick", trackSiteClick, true);
+    };
   }, []);
+  useEffect(() => observePageInteractions(), [pathname]);
   return null;
 }

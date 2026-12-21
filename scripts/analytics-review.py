@@ -40,6 +40,8 @@ AI_SOURCES = (
 )
 REPORTS = {
     "totals": ([], SESSION_METRICS + ["activeUsers", "screenPageViews", "eventCount"]),
+    "sources": (["sessionSource", "sessionMedium", "sessionCampaignName"], SESSION_METRICS),
+    "landing_pages": (["landingPage"], SESSION_METRICS),
     "channels": (["sessionDefaultChannelGroup"], SESSION_METRICS),
     "organic_landing_pages": (["landingPage"], SESSION_METRICS),
     "devices": (["deviceCategory"], SESSION_METRICS),

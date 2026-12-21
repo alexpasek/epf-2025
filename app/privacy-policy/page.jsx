@@ -20,10 +20,9 @@ export default function PrivacyPolicyPage() {
       </p>
       <p className="mt-3 text-[#33433d]">
         We use Google Analytics to understand website usage, successful estimate
-        requests and clicks on phone links. A phone-link click does not confirm a
+        requests, form progress and errors, page scrolling, video engagement, and clicks on links and buttons. A phone-link click does not confirm a
         completed call. We also use Google Ads for advertising measurement. These
-        services may use cookies and similar technologies. Our custom lead and
-        phone-click analytics events use page paths and form or service labels;
+        services may use cookies and similar technologies. Our custom analytics events use page paths, destination pages or domains, and controlled form, service or interaction labels;
         they do not include your name, email, phone number, project notes or uploaded
         files. Google signals and advertising personalization are disabled in our
         Google Analytics configuration.
@@ -36,7 +35,7 @@ export default function PrivacyPolicyPage() {
         </a>
         .
       </p>
-      <p className="mt-3 text-sm text-[#5f706a]">Last updated: December 16, 2026.</p>
+      <p className="mt-3 text-sm text-[#5f706a]">Last updated: December 21, 2026.</p>
     </div>
   );
 }

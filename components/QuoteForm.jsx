@@ -10,6 +10,7 @@ export default function QuoteForm() {
 
   async function onSubmit(e) {
     e.preventDefault();
+    trackAnalyticsEvent("quote_form_attempt", { formName: "quote", service: "general" });
     setStatus(null);
     setSending(true);
 
@@ -33,9 +34,11 @@ export default function QuoteForm() {
         return;
       }
 
+      trackAnalyticsEvent("quote_form_error", { formName: "quote", service: "general", errorType: "server" });
       // Show server error text if any
       setStatus(`Error: ${txt || "Email failed"}`);
     } catch {
+      trackAnalyticsEvent("quote_form_error", { formName: "quote", service: "general", errorType: "network" });
       setStatus("Network error. Please try again.");
     } finally {
       setSending(false);
@@ -43,7 +46,7 @@ export default function QuoteForm() {
   }
 
   return (
-    <form
+    <form data-analytics-form="quote"
       onSubmit={onSubmit}
       className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 "
     >
