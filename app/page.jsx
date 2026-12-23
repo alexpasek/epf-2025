@@ -1,7 +1,9 @@
 import ProjectCard from "@/components/ProjectCard";
 import "./home.css";
+import HomeVideoFrame from "@/components/HomeVideoFrame";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import Link from "next/link";
+import IntentLink from "@/components/IntentLink";
 import { cities } from "@/data/cities";
 import { PHONE_HREF, PHONE_NUMBER, SITE_URL, BUSINESS_NAME } from "./config";
 import QuoteForm from "@/components/QuoteForm";
@@ -405,12 +407,12 @@ export default function Page() {
                 <a href={PHONE_HREF} className="btn-cta">
                   📞 {PHONE_NUMBER}
                 </a>
-                <Link
+                <IntentLink
                   href="/our-work/"
                   className="inline-flex items-center justify-center rounded-full border border-slate-300 px-5 py-3 font-semibold text-slate-700 hover:bg-slate-50"
                 >
                   See recent work
-                </Link>
+                </IntentLink>
               </div>
             </div>
             <figure className="epf-home-hero-photo">
@@ -555,19 +557,7 @@ export default function Page() {
               key={video.id}
               className="rounded-3xl border border-slate-200 bg-white shadow-md"
             >
-              <div
-                className="relative w-full overflow-hidden rounded-t-3xl bg-black"
-                style={{ aspectRatio: "16 / 9" }}
-              >
-                <iframe
-                  src={video.src}
-                  title={video.title}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
+              <HomeVideoFrame src={video.src} title={video.title} />
               <div className="p-5">
                 <h3 className="text-lg font-semibold text-slate-900">
                   {video.title}

@@ -1,9 +1,6 @@
 "use client";
-import "./header-navigation.css";
-import ResponsiveImage from "@/components/ResponsiveImage";
-
-
 import Link from "next/link";
+import IntentLink from "@/components/IntentLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { PHONE_HREF, PHONE_NUMBER, SITE_URL } from "@/app/config";
@@ -306,8 +303,9 @@ export default function HeaderNav() {
             className={isPopcornBrand ? "flex items-center gap-2 min-w-0" : "flex min-w-0 flex-1 items-center gap-2 md:flex-initial"}
             title={brandTitle}
           >
-            <ResponsiveImage
+            <img decoding="async"
               src="/logo.png"
+              data-image-source="/logo.png"
               width={200}
               height={56}
               alt={brandAlt}
@@ -575,8 +573,9 @@ export default function HeaderNav() {
 /* ----------------- Desktop helpers ----------------- */
 
 function NavItem({ href, label, active }) {
+  const ItemLink = href === "/our-work/" ? IntentLink : Link;
   return (
-    <Link
+    <ItemLink
       href={href}
       aria-current={active ? "page" : undefined}
       className={[
@@ -589,7 +588,7 @@ function NavItem({ href, label, active }) {
       title={label}
     >
       {label}
-    </Link>
+    </ItemLink>
   );
 }
 

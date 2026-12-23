@@ -1,7 +1,4 @@
 "use client";
-import ResponsiveImage from "@/components/ResponsiveImage";
-
-
 import { useEffect, useRef, useState } from "react";
 import { SITE_URL, BUSINESS_NAME } from "@/app/config";
 
@@ -47,6 +44,7 @@ export default function GoogleReviews({
   });
   const [active, setActive] = useState(null);
   const stripRef = useRef(null);
+  const [loadPhotos, setLoadPhotos] = useState(false);
   const [scrollStep, setScrollStep] = useState(320);
 
   useEffect(() => {
@@ -100,6 +98,24 @@ export default function GoogleReviews({
   }, []);
 
   const { ok, reviews = [], rating = 5, count = 0, mapsUrl } = data;
+  // Keep review text and schema independent of the off-screen profile photos.
+  useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip || loadPhotos) return;
+    if (!window.IntersectionObserver) {
+      setLoadPhotos(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        observer.disconnect();
+        setLoadPhotos(true);
+      }
+    }, { rootMargin: "1000px 0px" });
+    observer.observe(strip);
+    return () => observer.disconnect();
+  }, [ok, reviews.length, loadPhotos]);
+
   const isDrywallInstallation = intent === "drywall-installation";
   const isBaseboardInstallation = intent === "baseboard-installation";
   const businessName =
@@ -225,7 +241,8 @@ export default function GoogleReviews({
         {/* Controls */}
         <div className="mb-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <ResponsiveImage
+            <img decoding="async"
+              loading="lazy"
               src="/brand/google-g.svg"
               alt="Google"
               width="22"
@@ -275,8 +292,9 @@ export default function GoogleReviews({
                   onClick={() => setActive(r)}
                 >
                   <div className="flex items-center gap-3">
-                    <ResponsiveImage
-                      src={r.profile_photo_url || "/avatars/user-circle.svg"}
+                    <img decoding="async"
+                      loading="lazy"
+                      src={loadPhotos ? r.profile_photo_url || undefined : undefined}
                       alt=""
                       width="40"
                       height="40"
@@ -393,8 +411,8 @@ export default function GoogleReviews({
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <ResponsiveImage
-                  src={active.profile_photo_url || "/avatars/user-circle.svg"}
+                <img decoding="async"
+                  src={active.profile_photo_url || undefined}
                   alt=""
                   width="44"
                   height="44"

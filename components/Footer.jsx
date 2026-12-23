@@ -398,7 +398,7 @@ export default function Footer() {
             <ul className="mt-1 space-y-1">
               {CONTACT.phones.map((p, i) => (
                 <li key={i}>
-                  <span className="text-gray-500 mr-1">{p.label}</span>
+                  <span className="text-gray-600 mr-1">{p.label}</span>
                   <a
                     href={`tel:${p.href}`}
                     className="hover:underline font-medium"
@@ -410,7 +410,7 @@ export default function Footer() {
               ))}
             </ul>
             <div className="mt-2">
-              <span className="text-gray-500 mr-1">Email</span>
+              <span className="text-gray-600 mr-1">Email</span>
               <a
                 href={`mailto:${CONTACT.email}`}
                 className="hover:underline font-medium"
