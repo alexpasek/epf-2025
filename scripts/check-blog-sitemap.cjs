@@ -36,6 +36,8 @@ async function main() {
     const explicitPage = path.join(__dirname, "..", "app", "blog", post.slug, "page.jsx");
     if (!fs.existsSync(explicitPage) && !redirects[url]) {
       assert.ok(blogPaths.has(url), `Actual article omitted: ${url}`);
+      assert.equal(blogEntries.find(entry => entry.loc === url).lastmod, post.dateModified || post.date,
+        `Incorrect blog modification date: ${url}`);
     }
   }
   for (const entry of blogEntries) {

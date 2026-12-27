@@ -153,6 +153,7 @@ const cityToAreaServed = (name) => ({
 });
 
 const deriveAreaServed = (post) => {
+  if (post.localMarket) return [cityToAreaServed(post.localMarket)];
   const slug = post.slug || "";
   const matches = Object.entries(CITY_LABELS)
     .filter(([citySlug]) => slug.includes(citySlug))
@@ -592,6 +593,7 @@ export default async function Post({ params }) {
     wordCount,
     articleBody,
     areaServed,
+    contentLocation: areaServed,
     about: context.about,
     serviceType: context.serviceType,
   };
@@ -648,7 +650,7 @@ export default async function Post({ params }) {
     ? {
         src: image,
         alt:
-          rawPhotos.find((photo) => photo.src === image)?.alt || pageTitle,
+          post.imageAlt || rawPhotos.find((photo) => photo.src === image)?.alt || pageTitle,
         description:
           rawPhotos.find((photo) => photo.src === image)?.description ||
           post.excerpt ||

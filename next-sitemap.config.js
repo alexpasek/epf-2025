@@ -9,19 +9,24 @@ const { loadLocalBlogPosts } = require("./scripts/load-local-blog-posts.cjs");
 const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL || "https://epfproservices.com";
 
-async function collectBlogSlugs() {
+async function collectBlogEntries() {
     const root = __dirname;
     const posts = await loadLocalBlogPosts();
-    const slugs = new Set(posts.filter(post => post?.slug && post?.title).map(post => post.slug));
+    const dates = new Map();
+    for (const post of posts) {
+        if (!post?.slug || !post.title || dates.has(post.slug)) continue;
+        dates.set(post.slug, post.dateModified || post.date);
+    }
 
-    return [...slugs]
+    return [...dates.keys()]
         .filter(
             (slug) =>
                 !fs.existsSync(
                     path.join(root, "app", "blog", slug, "page.jsx"),
                 ),
         )
-        .sort();
+        .sort()
+        .map(slug => ({ slug, lastmod: dates.get(slug) }));
 }
 
 module.exports = {
@@ -107,11 +112,11 @@ module.exports = {
                 priority: 0.7,
                 lastmod: project.publicationDate,
             })),
-          ...(await collectBlogSlugs()).filter(slug => !isConsolidated(`/blog/${slug}/`)).map((slug) => ({
+          ...(await collectBlogEntries()).filter(({ slug }) => !isConsolidated(`/blog/${slug}/`)).map(({ slug, lastmod }) => ({
             loc: `/blog/${slug}/`,
             changefreq: "weekly",
             priority: 0.7,
-            lastmod: new Date().toISOString(),
+            lastmod,
           })),
         ],
 

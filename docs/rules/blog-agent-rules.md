@@ -391,3 +391,11 @@ Do not copy competitor structure too closely.
 Do not copy headings, sentence patterns, examples, or wording.
 
 Use competitor insights only to make EPF content more helpful, more specific, clearer, and more complete.
+
+## Annual guide updates
+
+- Inspect the complete blog registry, including generated and static entries. Distinguish an edition year in the title or advice from a publication date, project history, filename or link.
+- When the keyword and homeowner question are unchanged, improve the existing article at its canonical URL. Preserve original publication dates, established slugs (including older year suffixes), useful links and keyword targets. Create a separate article only for a distinct question.
+- Review the examples, scope, local details, safety advice and quote links before changing the edition. Identify the source year of older price examples. Never imply a future price has been confirmed without evidence.
+- Update the headline, search title, description, excerpt, quick answer, FAQ, related labels and structured data together. Use the actual substantive revision date. Do not refresh dates or append years to evergreen articles simply because the calendar changed.
+- Compare the registry before and after, check word counts, images, links, canonicals, sitemap and rendered schema. Keep the usual approval and deployment workflow.
