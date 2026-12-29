@@ -5,6 +5,11 @@ export function middleware(request) {
 
   // Keep the repair guides and the Dundas project companion guide on native routing.
   if ([
+    '/blog/popcorn-ceiling-removal-cost-mississauga-condo-by-room',
+    '/blog/popcorn-ceiling-removal-etobicoke-plaster-or-drywall',
+    '/blog/ceiling-repair-after-moving-pendant-lights-oakville',
+    '/blog/nail-pops-in-drywall-burlington',
+    '/blog/dustless-popcorn-ceiling-removal-milton-open-stairs',
     '/blog/popcorn-ceiling-removal-with-pot-lights-gta',
     '/blog/compare-popcorn-ceiling-removal-quotes-gta',
     '/blog/partial-popcorn-ceiling-removal-toronto',
